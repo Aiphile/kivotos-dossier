@@ -1,0 +1,28 @@
+THIRD-PARTY NOTICES / 第三方声明
+
+1. Fonts / 字体
+   - Noto Sans SC (400/500/700), Noto Serif SC (400/700/900)
+     Copyright 2014-2021 Adobe, Google and contributors.
+     License: SIL Open Font License 1.1 — see assets/fonts2/OFL.txt
+     Source: https://github.com/notofonts/noto-cjk
+   - Rajdhani (500/600/700)
+     Copyright (c) 2011 Indian Type Foundry.
+     License: SIL Open Font License 1.1 — see assets/fonts2/OFL.txt
+     Source: https://github.com/itfoundry/rajdhani
+
+   The verbatim license text in assets/fonts2/OFL.txt contains the font
+   foundry's public business contact address. It is part of the license
+   notice and must not be altered; it is not personal data of this project's
+   author.
+
+2. Source material / 素材来源
+   - Character names, artwork, voice lines, BGM and setting books are from
+     "Blue Archive" and remain the property of NEXON Games / YOSTAR.
+     They are referenced for identification only and are NOT distributed here.
+   - Music descriptions reference the public fan database kivo.wiki;
+     credit is retained in the in-app text.
+
+3. Style preview images / 风格预览图
+   - The four base64-embedded UI screenshots were removed from the published
+     copy because they contained official character artwork. The local
+     original file still contains them for personal use.
