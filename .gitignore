@@ -1,0 +1,61 @@
+# ============================================================
+# 基沃托斯档案 · 开源仓库忽略规则
+# 原则：只提交代码与开源字体；官方素材、成片、本地工作目录一律不入库
+# ============================================================
+
+# ---- 本地工作与私有记录 ----
+_work/
+_preview_gallery.html
+记忆库.md
+logs/
+screenshots/
+*.log
+*.tmp
+*.bak
+*.orig
+
+# ---- 系统与编辑器 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.claude/
+
+# ---- 宣传片 / 视频成片（体积大，单独分发）----
+宣传片/
+*.mp4
+*.mov
+*.mkv
+*.webm
+
+# ---- 官方版权素材：不随仓库分发 ----
+assets/*
+!assets/fonts2/
+assets/fonts2/*
+!assets/fonts2/*.woff2
+!assets/fonts2/OFL.txt
+!assets/fonts2/fonts.css
+
+# 四卷官方设定集 PDF（单文件最大 232MB，且受版权保护）
+*.pdf
+
+# 设定集分页图与日文原版目录
+中文/
+日文/
+【日文】*/
+
+# ---- 密钥与凭证兜底（万一误放）----
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.cer
+*.crt
+
+# ---- 压缩包 ----
+*.zip
+*.7z
+*.rar
