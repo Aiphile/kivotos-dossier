@@ -21,8 +21,3 @@ THIRD-PARTY NOTICES / 第三方声明
      They are referenced for identification only and are NOT distributed here.
    - Music descriptions reference the public fan database kivo.wiki;
      credit is retained in the in-app text.
-
-3. Style preview images / 风格预览图
-   - The four base64-embedded UI screenshots were removed from the published
-     copy because they contained official character artwork. The local
-     original file still contains them for personal use.

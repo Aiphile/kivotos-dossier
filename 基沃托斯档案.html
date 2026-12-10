@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light">
 <meta name="description" content="《蔚蓝档案》官方设定集 Vol.1–4 的本地互动档案：65 位学生、10 所学园、297 件画廊作品与 1,237 页原书页。">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23eef8ff'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%232a9fd2' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%237fd0ee' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%232a9fd2'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="assets/hero_sky.jpg?v=20261206c" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero_sky.jpg?v=20261209a" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts2/NotoSansSC-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts2/NotoSerifSC-700.woff2" crossorigin>
 <style id="siteFonts">
@@ -483,6 +483,8 @@ html[lang="ja"]{
   position:absolute;left:0;right:0;top:62px;background:#060f16;
   border-bottom:1px solid var(--line);padding:10px 16px 14px;display:none;
   z-index:70;box-shadow:0 24px 50px -30px #000;
+  max-height:calc(100vh - 62px);max-height:calc(100dvh - 62px);overflow:auto;
+  overscroll-behavior:contain;
 }
 .mmenu.on{display:block;animation:dropIn .26s var(--ease)}
 @keyframes dropIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -642,9 +644,9 @@ html.no-motion .reveal{opacity:1;transform:none}
 .sec-head.in .sec-no s{transform:scaleX(1)}
 
 /* 学生卡：3D 微倾 + 高光扫过 + 聚焦入场 */
-.c-card{--rx:0deg;--ry:0deg;transform-style:preserve-3d;will-change:transform;
+.c-card{--rx:0deg;--ry:0deg;
   transition:border-color .3s,box-shadow .3s,transform .16s ease-out}
-.c-card:hover{transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-2px)}
+.c-card:hover{transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-2px);will-change:transform}
 .c-card .c-info,.c-card .c-tag,.c-card .c-star,.c-card .c-mic{z-index:2}
 .c-card::after{
   content:"";position:absolute;top:-40%;left:-70%;width:36%;height:180%;z-index:1;pointer-events:none;opacity:0;
@@ -872,8 +874,9 @@ img.bgm-thumb{display:block}
 .ab-rail img{width:100%;aspect-ratio:1.414/1;object-fit:cover;display:block;opacity:.82;transition:.25s}
 .ab-rail button:hover img{opacity:1}
 .ab-rail span{position:absolute;left:6px;bottom:5px;font-family:var(--mono);font-size:8px;letter-spacing:.08em;color:#dff5ff;background:rgba(4,12,18,.7);padding:2px 4px}
-.ab-reader{position:fixed;inset:0;z-index:120;background:rgba(3,8,12,.985);display:flex;flex-direction:column;backdrop-filter:blur(6px)}
+.ab-reader{position:fixed;inset:0;z-index:120;background:rgba(3,8,12,.985);display:flex;flex-direction:column}
 .ab-reader[hidden]{display:none}
+#abReader:focus,#abReader:focus-visible{outline:none}
 .ab-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);flex:none;background:rgba(7,17,25,.92)}
 .ab-brand{display:flex;align-items:baseline;gap:10px;min-width:0}
 .ab-brand em{font-family:var(--mono);font-style:normal;font-size:8.5px;letter-spacing:.2em;color:var(--cyan);white-space:nowrap}
@@ -888,8 +891,9 @@ img.bgm-thumb{display:block}
 .ab-tool:hover{color:#fff;border-color:var(--line-2)}
 .ab-tool.x{font-size:13px;line-height:1;padding:4px 8px}
 .ab-jump{display:flex;align-items:center;gap:4px;font-family:var(--mono);font-size:8.5px;color:var(--mut);border:1px solid var(--line);padding:3px 6px}
-.ab-jump input{width:42px;background:transparent;border:0;color:var(--cyan);font-family:var(--mono);font-size:10px;outline:none;text-align:center}
-.ab-stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:12px 62px}
+.ab-jump input{width:42px;height:18px;line-height:18px;padding:0;background:transparent;border:0;color:var(--cyan);font-family:var(--mono);font-size:10px;outline:none;text-align:center}
+.ab-jump input::-webkit-inner-spin-button,.ab-jump input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.ab-stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:12px 62px;touch-action:manipulation}
 .ab-stage img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 18px 60px rgba(0,0,0,.55);background:#08141c;transition:opacity .22s}
 .ab-stage img.loading{opacity:.25}
 .ab-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:64px;display:grid;place-items:center;color:rgba(226,237,245,.55);font-size:26px;font-weight:300;border:1px solid var(--line);background:rgba(6,15,22,.65);transition:.2s;z-index:2}
@@ -985,7 +989,7 @@ img.bgm-thumb{display:block}
 </nav>
 <div class="bgm-panel" id="bgmPanel" hidden>
   <div class="bgm-ph">
-    <div><em>BGM SELECT</em><b id="bgmPanelTitle">背景音乐</b><span class="bgm-hint" data-jp="100曲 · 320k AAC · オフライン再生">100 首 · 320k AAC · 离线可听</span></div>
+    <div><em>BGM SELECT</em><b id="bgmPanelTitle">背景音乐</b><span class="bgm-hint" data-jp="100曲 · AAC · オフライン再生">100 首 · AAC · 离线可听</span></div>
     <button class="bgm-x" id="bgmClose" aria-label="close">×</button>
   </div>
   <div class="bgm-search"><input id="bgmSearch" type="search" placeholder="曲名・作曲者で検索" autocomplete="off"><span id="bgmCount"></span></div>
@@ -1027,7 +1031,7 @@ img.bgm-thumb{display:block}
 
 <!-- ================= 扉页 ================= -->
 <header class="hero" id="top">
-  <img class="hero-img" src="assets/hero_sky.jpg?v=20261206c" alt="阿比多斯·主视觉" decoding="async" fetchpriority="high">
+  <img class="hero-img" src="assets/hero_sky.jpg?v=20261209a" alt="阿比多斯·主视觉" decoding="async" fetchpriority="high">
   <div class="hero-veil"></div>
   <div class="hero-ring ring-1"></div>
   <div class="hero-ring ring-2"></div>
@@ -1195,7 +1199,7 @@ img.bgm-thumb{display:block}
     <article class="ab-card reveal">
       <div class="ab-cover">
         <span class="ab-vol">VOL.1</span>
-        <img src="assets/artbooks/vol1/cn/p002.jpg"?v=20261206c" data-ccn="assets/artbooks/vol1/cn/p002.jpg?v=20261206c" data-cjp="assets/artbooks/vol1/p/p001.jpg?v=20261206c" alt="官方美术作品集 Vol.1 封面" loading="lazy" decoding="async">
+        <img src="assets/artbooks/vol1/cn/p002.jpg?v=20261209a" data-ccn="assets/artbooks/vol1/cn/p002.jpg?v=20261209a" data-cjp="assets/artbooks/vol1/p/p001.jpg?v=20261209a" alt="官方美术作品集 Vol.1 封面" loading="lazy" decoding="async">
       </div>
       <div class="ab-meta">
         <em data-jp="OFFICIAL ARTWORKS · 日本語版">OFFICIAL ARTWORKS · 中文版扫描</em>
@@ -1204,7 +1208,7 @@ img.bgm-thumb{display:block}
         <div class="ab-stats">
           <div><b>292</b><span data-jp="ページ">页</span></div>
           <div><b>58</b><span data-jp="キャラ">角色</span></div>
-          <div><b data-jp="128">232</b><span>PDF MB</span></div>
+          <div><b data-jp="134">232</b><span>PDF MB</span></div>
         </div>
         <div class="ab-actions">
           <button class="ab-btn" data-ab-open="1" data-ab-page="2" data-jp="読む">在线阅读</button>
@@ -1216,7 +1220,7 @@ img.bgm-thumb{display:block}
     <article class="ab-card reveal">
       <div class="ab-cover">
         <span class="ab-vol">VOL.2</span>
-        <img src="assets/artbooks/vol2/cn/p001.jpg"?v=20261206c" data-ccn="assets/artbooks/vol2/cn/p001.jpg?v=20261206c" data-cjp="assets/artbooks/vol2/p/p001.jpg?v=20261206c" alt="官方美术作品集 Vol.2 封面" loading="lazy" decoding="async">
+        <img src="assets/artbooks/vol2/cn/p001.jpg?v=20261209a" data-ccn="assets/artbooks/vol2/cn/p001.jpg?v=20261209a" data-cjp="assets/artbooks/vol2/p/p001.jpg?v=20261209a" alt="官方美术作品集 Vol.2 封面" loading="lazy" decoding="async">
       </div>
       <div class="ab-meta">
         <em data-jp="OFFICIAL ARTWORKS · 日本語版">OFFICIAL ARTWORKS · 中文版扫描</em>
@@ -1225,7 +1229,7 @@ img.bgm-thumb{display:block}
         <div class="ab-stats">
           <div><b>323</b><span data-jp="ページ">页</span></div>
           <div><b>7</b><span data-jp="キャラ">角色</span></div>
-          <div><b data-jp="47">294</b><span>PDF MB</span></div>
+          <div><b data-jp="49.8">294</b><span>PDF MB</span></div>
         </div>
         <div class="ab-actions">
           <button class="ab-btn" data-ab-open="2" data-ab-page="1" data-jp="読む">在线阅读</button>
@@ -1237,7 +1241,7 @@ img.bgm-thumb{display:block}
       <article class="ab-card reveal">
         <div class="ab-cover">
           <span class="ab-vol">VOL.3</span>
-          <img src="assets/artbooks/vol3/cn/p001.jpg"?v=20261206c" data-ccn="assets/artbooks/vol3/cn/p001.jpg?v=20261206c" data-cjp="assets/artbooks/vol3/p/p001.jpg?v=20261206c" alt="官方设定集 Vol.3 中文重排版封面" loading="lazy" decoding="async">
+          <img src="assets/artbooks/vol3/cn/p001.jpg?v=20261209a" data-ccn="assets/artbooks/vol3/cn/p001.jpg?v=20261209a" data-cjp="assets/artbooks/vol3/p/p001.jpg?v=20261209a" alt="官方设定集 Vol.3 中文重排版封面" loading="lazy" decoding="async">
         </div>
         <div class="ab-meta">
           <em data-jp="OFFICIAL ARTWORKS · 日本語版">OFFICIAL ARTWORKS · 中文重排版</em>
@@ -1245,8 +1249,8 @@ img.bgm-thumb{display:block}
           <p data-jp="キャラクター設定、イベントビジュアル、メモリアルロビーを収録した第3巻。全315ページ。">收录角色设定、活动视觉与回忆大厅的第 3 卷，315 页。</p>
           <div class="ab-stats">
             <div><b>315</b><span data-jp="ページ">页</span></div>
-            <div><b>315</b><span data-jp="全ページ日本語">全页中文</span></div>
-            <div><b>94.7</b><span>PDF MB</span></div>
+            <div><b>315</b><span data-jp="全ページ中国語">全页中文</span></div>
+            <div><b>88.9</b><span>PDF MB</span></div>
           </div>
           <div class="ab-actions">
             <button class="ab-btn" data-ab-open="3" data-ab-page="1" data-jp="読む">在线阅读</button>
@@ -1259,7 +1263,7 @@ img.bgm-thumb{display:block}
       <article class="ab-card reveal d2">
         <div class="ab-cover">
           <span class="ab-vol">VOL.4</span>
-          <img src="assets/artbooks/vol4/cn/p001.jpg"?v=20261206c" data-ccn="assets/artbooks/vol4/cn/p001.jpg?v=20261206c" data-cjp="assets/artbooks/vol4/p/p001.jpg?v=20261206c" alt="官方设定集 Vol.4 中文重排版封面" loading="lazy" decoding="async">
+          <img src="assets/artbooks/vol4/cn/p001.jpg?v=20261209a" data-ccn="assets/artbooks/vol4/cn/p001.jpg?v=20261209a" data-cjp="assets/artbooks/vol4/p/p001.jpg?v=20261209a" alt="官方设定集 Vol.4 中文重排版封面" loading="lazy" decoding="async">
         </div>
         <div class="ab-meta">
           <em data-jp="OFFICIAL ARTWORKS · 日本語版">OFFICIAL ARTWORKS · 中文重排版</em>
@@ -1267,8 +1271,8 @@ img.bgm-thumb{display:block}
           <p data-jp="第4巻。新しく実装された生徒とイベントを中心に、全307ページを収録。">第 4 卷，以新实装角色与活动为中心，307 页。</p>
           <div class="ab-stats">
             <div><b>307</b><span data-jp="ページ">页</span></div>
-            <div><b>307</b><span data-jp="全ページ日本語">全页中文</span></div>
-            <div><b>89.1</b><span>PDF MB</span></div>
+            <div><b>307</b><span data-jp="全ページ中国語">全页中文</span></div>
+            <div><b>86.3</b><span>PDF MB</span></div>
           </div>
           <div class="ab-actions">
             <button class="ab-btn" data-ab-open="4" data-ab-page="1" data-jp="読む">在线阅读</button>
@@ -1280,7 +1284,7 @@ img.bgm-thumb{display:block}
     </div>
 
     <div class="ab-cn reveal">
-      <div class="ab-cn-txt"><em>CHINESE RE-LAYOUT</em><h3 data-jp="Vol.3 / Vol.4 全ページ中国語再構成版">Vol.3 / Vol.4 全页中文重排版</h3><p data-jp="全622ページを1ページずつ組み直し、原画とレイアウトを保ったまま日本語を簡体字中国語に置き換えた再構成版です。キャラクター資料・インタビュー・奥付も中国語化しています。">622 页逐页重排：保留原画与版式，把日文覆盖为简体中文，角色资料、访谈、版权页一并中文化。</p></div>
+      <div class="ab-cn-txt"><em data-jp="中国語再構成版">CHINESE RE-LAYOUT</em><h3 data-jp="Vol.3 / Vol.4 全ページ中国語再構成版">Vol.3 / Vol.4 全页中文重排版</h3><p data-jp="全622ページを1ページずつ組み直し、原画とレイアウトを保ったまま日本語を簡体字中国語に置き換えた再構成版です。キャラクター資料・インタビュー・奥付も中国語化しています。">622 页逐页重排：保留原画与版式，把日文覆盖为简体中文，角色资料、访谈、版权页一并中文化。</p></div>
       <div class="ab-cn-links">
         <a class="ab-btn pdf-cn" href="蔚蓝档案官方设定集 Vol.3（中文）.pdf" download data-jp="Vol.3 中国語資料 PDF">Vol.3 中文全页 PDF ↓</a>
         <a class="ab-btn ghost pdf-cn" href="蔚蓝档案官方设定集 Vol.4（中文）.pdf" download data-jp="Vol.4 中国語資料 PDF">Vol.4 中文全页 PDF ↓</a>
@@ -1298,22 +1302,23 @@ img.bgm-thumb{display:block}
   </div>
 </section>
 
-<div class="ab-reader" id="abReader" hidden>
+<div class="ab-reader" id="abReader" role="dialog" aria-modal="true" aria-label="官方设定集阅读器" tabindex="-1" hidden>
   <div class="ab-top">
-    <div class="ab-brand"><em>OFFICIAL ARTWORKS</em><b id="abTitle">Vol.3</b><span id="abPos">001 / 315</span></div>
+    <div class="ab-brand"><em>OFFICIAL ARTWORKS</em><b id="abTitle">Vol.3</b><span id="abPos" aria-live="polite">001 / 315</span></div>
     <div class="ab-tools">
       <div class="ab-volseg" id="abVolSeg"><button type="button" data-abv="1">VOL.1</button><button type="button" data-abv="2">VOL.2</button><button type="button" data-abv="3">VOL.3</button><button type="button" data-abv="4">VOL.4</button></div>
       <button class="ab-tool" id="abPagesBtn" data-jp="頁一覧">页一览</button>
       <button class="ab-tool" id="abZoomPage" data-jp="拡大">放大查看</button>
-      <label class="ab-jump">P<input id="abJump" type="number" min="1" value="1"></label>
+      <label class="ab-jump">P<input id="abJump" type="number" min="1" value="1" aria-label="跳转页码"></label>
       <a class="ab-tool" id="abPdf" href="蔚蓝档案官方设定集 Vol.3（日文）.pdf" download data-jp="日本語 PDF">日文 PDF</a>
       <a class="ab-tool" id="abCnPdf" href="蔚蓝档案官方设定集 Vol.3（中文）.pdf" download data-jp="中国語全頁 PDF">中文全页 PDF</a>
       <button class="ab-tool x" id="abClose" aria-label="close">✕</button>
     </div>
+    <div class="ab-progress" aria-hidden="true"><s id="abProg"></s></div>
   </div>
   <div class="ab-stage">
     <button class="ab-nav prev" id="abPrev" aria-label="prev">‹</button>
-    <img id="abImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+    <img id="abImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" decoding="async" fetchpriority="high" draggable="false">
     <button class="ab-nav next" id="abNext" aria-label="next">›</button>
   </div>
   <div class="ab-thumbs" id="abThumbs"></div>
@@ -1411,7 +1416,7 @@ button.ad-card{width:100%;font:inherit;text-align:left;color:inherit;cursor:poin
     <div class="about">
       <div class="reveal">
         <h3>素材来源</h3>
-        <p data-jp="本頁の画像と人物資料は、ローカルに保存した『ブルーアーカイブ オフィシャルアートワークス』日本語版 Vol.1–4 に拠る。Vol.1・2（292＋323ページ）と Vol.3・4（315＋307ページ）を全頁収録し、四巻合計1,237ページ（表紙込み）。言語を切り替えると中国語版（Vol.1・2 は中文スキャン、Vol.3・4 は全頁中国語再構成版）に切り替わる。人名・誕生日・身長・趣味・紹介文は原書のファイル頁をそのまま採録し、学園概説と導語は原書の内容を編者が整理したものである。">全部图像与人物资料取自本地收藏的《蔚蓝档案官方设定集》Vol.1–4：Vol.1/2 为中文版（共 615 页扫描图），Vol.3/4 为全页中文重排版（共 622 页），四卷合计 1,237 页（含封面）；保留原画与版式，切到日文即换成日文原版页。新增两卷已作为独立设定集章节全页收录，并另存为 PDF。人名、生日、身高、爱好与简介均照录原书档案页；学园概述与导语为编者按原书内容整理的导读文字。</p>
+        <p data-jp="本頁の画像と人物資料は、ローカルに保存した『ブルーアーカイブ オフィシャルアートワークス』日本語版 Vol.1–4 に拠る。Vol.1・2（292＋323ページ）と Vol.3・4（315＋307ページ）を全頁収録し、四巻合計1,237ページ（表紙込み）。言語を切り替えると中国語版（Vol.1・2 は中国語スキャン、Vol.3・4 は全頁中国語再構成版）に切り替わる。人名・誕生日・身長・趣味・紹介文は原書のファイル頁をそのまま採録し、学園概説と導語は原書の内容を編者が整理したものである。">全部图像与人物资料取自本地收藏的《蔚蓝档案官方设定集》Vol.1–4：Vol.1/2 为中文版（共 615 页扫描图），Vol.3/4 为全页中文重排版（共 622 页），四卷合计 1,237 页（含封面）；保留原画与版式，切到日文即换成日文原版页。新增两卷已作为独立设定集章节全页收录，并另存为 PDF。人名、生日、身高、爱好与简介均照录原书档案页；学园概述与导语为编者按原书内容整理的导读文字。</p>
         <dl class="colo">
           <div><dt data-jp="底本">底本</dt><dd data-jp="公式設定集 Vol.1–4（全1,237ページ）">官方设定集 Vol.1–4，合计 1,237 页</dd></div>
           <div><dt data-jp="収録">收录</dt><dd data-jp="生徒65名・学園10校・ギャラリー297点">学生 65 人 · 学园 10 所 · 画廊 297 件</dd></div>
@@ -1710,7 +1715,7 @@ var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelect
 /* ================= 数据 ================= */
 var DATA={"cn":{"schools":[{"id":"abydos","cn":"阿比多斯高级中学","sn":"阿比多斯","en":"ABYDOS","tone":"#12949c","seal":"阿","k":"沙漠中的复兴者"},{"id":"gehenna","cn":"格黑娜学园","sn":"格黑娜","en":"GEHENNA","tone":"#e0493f","seal":"格","k":"自由与混乱之城"},{"id":"trinity","cn":"圣三一综合学园","sn":"圣三一","en":"TRINITY","tone":"#4f7fd6","seal":"圣","k":"秩序与信仰"},{"id":"millennium","cn":"千年科技学院","sn":"千年","en":"MILLENNIUM","tone":"#3196d2","seal":"千","k":"技术与天才"},{"id":"shanhaijing","cn":"山海经高级中学校","sn":"山海经","en":"SHANHAIJING","tone":"#2b7f70","seal":"山","k":"东方古韵"},{"id":"hyakkiyako","cn":"百鬼夜行联合学院","sn":"百鬼夜行","en":"HYAKKIYAKO","tone":"#c2477b","seal":"百","k":"祭典与传说"},{"id":"redwinter","cn":"红冬联邦学园","sn":"红冬","en":"RED WINTER","tone":"#b23b48","seal":"红","k":"严寒与革命"},{"id":"valkyrie","cn":"瓦尔基里警察学校","sn":"瓦尔基里","en":"VALKYRIE","tone":"#3d5a80","seal":"瓦","k":"治安与慵懒"},{"id":"arius","cn":"阿里乌斯分校","sn":"阿里乌斯","en":"ARIUS","tone":"#6f6886","seal":"亚","k":"废墟中的特种小队"},{"id":"srt","cn":"SRT 特殊学园","sn":"SRT","en":"SRT","tone":"#455f8e","seal":"S","k":"公园里的特勤"}],"chars":[{"n":"砂狼 白子","s":3,"cv":"小倉唯","sc":"abydos","club":"对策委员会","bd":"5/16","gr":"2年级","age":"16","h":156,"hobby":"慢跑、体能训练、公路自行车","pg":"Vol.1 · P34","txt":"喜爱运动的阿比多斯对策委员会突击队长。平时沉默寡言、表情几乎不变，却比任何人都珍视阿比多斯；为学校复兴不择手段，时不时提出离谱建议。"},{"n":"黑见 芹香","s":2,"cv":"大桥彩香","sc":"abydos","club":"对策委员会","bd":"6/25","gr":"1年级","age":"15","h":153,"hobby":"攒钱、打工","pg":"Vol.1 · P35","txt":"爱发牢骚、毫不掩饰感情的会计负责人。嘴上说着「这样的破学校趁早倒闭」，实际瞒着大家打工还债，对学校的感情比谁都深。"},{"n":"小鸟游 星野","s":3,"cv":"花守ゆみり","sc":"abydos","club":"对策委员会","bd":"1/2","gr":"3年级","age":"17","h":145,"hobby":"午睡、犯傻","pg":"Vol.1 · P36","txt":"曾任学生会副会长、现任对策委员会委员长的慵懒少女，说话口气像个大叔。比起工作更爱玩，但一上战场就为保护伙伴冲在最前。"},{"n":"十六夜 野宫","s":2,"cv":"三浦千幸","sc":"abydos","club":"对策委员会","bd":"9/1","gr":"2年级","age":"16","h":160,"hobby":"购物","pg":"Vol.1 · P37","txt":"感情丰富、性格温柔，是委员会里的团结者与精神支柱。其实是大户人家千金——委员会零食的开销多出自她的零花钱。"},{"n":"奥空 绫音","s":2,"cv":"原田彩楓","sc":"abydos","club":"对策委员会","bd":"11/12","gr":"1年级","age":"15","h":153,"hobby":"记账、收集古董","pg":"Vol.1 · P38","txt":"认真踏实的书记，重视原则与规则，为阿比多斯的复兴全心努力。委员长摸鱼时，最先叹气的人总是她。"},{"n":"陆八魔 阿露","s":3,"cv":"近藤玲奈","sc":"gehenna","club":"便利屋68 社长","bd":"3/12","gr":"2年级","age":"16","h":160,"hobby":"学习经营学","pg":"Vol.1 · P39","txt":"自封社长的少女，借着格黑娜的自由肆意开展各种非法活动。希望言行像个帅气的恶徒，可惜太笨拙，很快就会暴露本性。"},{"n":"浅黄 睦月","s":2,"cv":"大久保瑠美","sc":"gehenna","club":"便利屋68","bd":"7/29","gr":"2年级","age":"16","h":144,"hobby":"收集炸弹","pg":"Vol.1 · P40","txt":"与阿露是发小的小恶魔，毫无顾忌地作恶并享受事变的快乐。最清楚阿露什么时候在虚张声势。"},{"n":"鬼方 佳代子","s":2,"cv":"藤井ゆきよ","sc":"gehenna","club":"便利屋68 科长","bd":"3/17","gr":"3年级","age":"18","h":157,"hobby":"收集音乐CD","pg":"Vol.1 · P41","txt":"没有坏心思，却因天生的凶恶面相被当成小混混。一贯的沉默让可怕印象形成恶性循环，其实只是害羞。"},{"n":"伊草 遥香","s":1,"cv":"石飞惠里花","sc":"gehenna","club":"便利屋68","bd":"5/13","gr":"1年级","age":"15","h":157,"hobby":"种植杂草","pg":"Vol.1 · P42","txt":"从小被欺凌，被阿露解救后加入便利屋。性格怯懦自卑，却会突然冒出极端想法——是众人中最可怕的一位。"},{"n":"爱清 枫香","s":2,"cv":"ファイールズあい","sc":"gehenna","club":"供餐部","bd":"4/30","gr":"2年级","age":"16","h":159,"hobby":"制作家常菜、便当","pg":"Vol.1 · P43","txt":"为全校准备巨量食物的温柔勤快少女。食堂人手不足使她的手艺被严重低估，仍每天默默努力。"},{"n":"牛牧 朱莉","s":1,"cv":"田边留依","sc":"gehenna","club":"供餐部","bd":"10/20","gr":"1年级","age":"15","h":170,"hobby":"研究自创的料理","pg":"Vol.1 · P44","txt":"烹饪水平越过「糟糕」直达「毁灭性」，基本派不上用场。即便如此，在枫香的指导下仍每天努力着。"},{"n":"鳄渊 明里","s":2,"cv":"森嶋優花","sc":"gehenna","club":"美食研究会","bd":"12/9","gr":"3年级","age":"17","h":167,"hobby":"暴饮暴食","pg":"Vol.1 · P45","txt":"外表温顺，却是基沃托斯大胃王比赛连战连胜的暴食斗士。该让人吃苦头时，她毫不手软。"},{"n":"黑馆 晴奈","s":3,"cv":"田所あずさ","sc":"gehenna","club":"美食研究会 会长","bd":"3/1","gr":"3年级","age":"17","h":163,"hobby":"寻找美食","pg":"Vol.1 · P46","txt":"看似高雅千金，一沾到食物就失去理智、化为热血美食家。胃口很小，偏爱牛肠锅这类高油脂食物。"},{"n":"狮子堂 泉","s":3,"cv":"久保ユリカ","sc":"gehenna","club":"美食研究会","bd":"5/11","gr":"2年级","age":"16","h":161,"hobby":"制作和品尝古怪料理","pg":"Vol.1 · P48","txt":"对食物来者不拒的吃货少女。别人避之不及的古怪食物，在她胃里也能一扫而空。"},{"n":"空崎 日奈","s":3,"cv":"広橋涼","sc":"gehenna","club":"风纪委员会 委员长","bd":"2/19","gr":"3年级","age":"17","h":142,"hobby":"睡觉、休息","pg":"Vol.1 · P49","txt":"不怒自威的委员长，本性怕麻烦，但只要涉及校规就极严。战场上冷静迅速，那份战斗力使她成为敌对组织最不想见到的人。"},{"n":"银镜 伊织","s":3,"cv":"佐倉綾音","sc":"gehenna","club":"风纪委员会 突击队长","bd":"11/8","gr":"2年级","age":"16","h":157,"hobby":"巡逻、大声嚷嚷","pg":"Vol.1 · P50","txt":"冷酷的精英，发现违规就用压倒性力量当场惩处。判断力不错，但一见敌人就鲁莽冲上去，容易踩进陷阱。"},{"n":"火宫 千夏","s":1,"cv":"香月はるか","sc":"gehenna","club":"风纪委员会 救护员","bd":"8/22","gr":"1年级","age":"15","h":159,"hobby":"读哲学书","pg":"Vol.1 · P51","txt":"重视规定、纪律与手续的少数常识派，常在亚子、伊织暴走时制止她们。措辞生硬，一遇到小动物就神魂颠倒。"},{"n":"天雨 亚子","s":3,"cv":"高野麻里佳","sc":"gehenna","club":"风纪委员会 行政官","bd":"12/22","gr":"3年级","age":"17","h":165,"hobby":"侍奉日奈委员长","pg":"Vol.1 · P52","txt":"像委员长秘书一般的存在。看似亲切，对违规学生却毫不留情；被学生称作「日奈的宠物」，本人完全不在意。"},{"n":"阿慈谷 日富美","s":3,"cv":"本渡楓","sc":"trinity","club":"补习部","bd":"11/27","gr":"2年级","age":"16","h":158,"hobby":"收集佩洛洛周边、购物、和朋友谈心","pg":"Vol.1 · P54","txt":"感情细腻、外貌与成绩都普通的温和少女，常倾听他人烦恼，也常被谈话的气氛感染、跟着惹出麻烦。"},{"n":"浦和 花子","s":2,"cv":"豊田萌絵","sc":"trinity","club":"补习部","bd":"1/3","gr":"2年级","age":"16","h":161,"hobby":"闲荡","pg":"Vol.1 · P56","txt":"外表端庄贤淑的大小姐，实则一开口就语出惊人的问题儿童。补习部成员听她说话都坐立不安。"},{"n":"下江 小春","s":3,"cv":"赤尾ひかる","sc":"trinity","club":"正义实现委员会 → 补习部","bd":"4/16","gr":"1年级","age":"15","h":148,"hobby":"胡思乱想、收藏杂志","pg":"Vol.1 · P57","txt":"自认是精英，其实完全跟不上进度。成绩下滑面临留级，被强制转入补习部，常常自顾自地脸红。"},{"n":"剑先 鹤城","s":3,"cv":"小林ゆう","sc":"trinity","club":"正义实现委员会 委员长","bd":"6/24","gr":"3年级","age":"17","h":162,"hobby":"看电影、读恋爱小说","pg":"Vol.1 · P58","txt":"圣三一的战略级兵器，生性好战、不喜欢就摧毁。多亏莲见维持运作，在老师面前却像小猫一样温顺。"},{"n":"羽川 莲见","s":2,"cv":"瀬戸麻沙美","sc":"trinity","club":"正义实现委员会 战术指挥官","bd":"12/12","gr":"3年级","age":"17","h":179,"hobby":"读书、观察人类","pg":"Vol.1 · P59","txt":"狂乱委员长的替代者、实际上的指挥者。看似贵淑知性的模范生，其实是最冷静、却也偶有鲁莽的那位。"},{"n":"静山 真白","s":3,"cv":"鬼頭明里","sc":"trinity","club":"正义实现委员会","bd":"6/5","gr":"1年级","age":"15","h":155,"hobby":"登高、写观察日记","pg":"Vol.1 · P60","txt":"携带比身高还长的巨大狙击枪，默默执行火力支援。话少但不孤僻，一谈到正义就变得健谈。"},{"n":"栗村 爱莉","s":2,"cv":"杉村ちか子","sc":"trinity","club":"放学后甜点部","bd":"1/30","gr":"1年级","age":"15","h":160,"hobby":"寻找美味的甜点、茶会","pg":"Vol.1 · P61","txt":"开朗随和的成员，最珍惜与朋友边吃甜点边聊天。最近迷上了巧克力薄荷冰淇淋。"},{"n":"伊原木 喜美","s":1,"cv":"真野あゆみ","sc":"trinity","club":"放学后甜点部","bd":"8/29","gr":"1年级","age":"15","h":146,"hobby":"参加活动、收集限定甜点","pg":"Vol.1 · P62","txt":"对娇小体型感到自卑，像只受惊的小动物，想法全写在脸上，因此被大家疼爱。探访限定甜点是她最高兴的时刻。"},{"n":"朝颜 花绘","s":2,"cv":"優木かな","sc":"trinity","club":"救护骑士团","bd":"5/12","gr":"1年级","age":"15","h":150,"hobby":"跳舞、啦啦队","pg":"Vol.1 · P64","txt":"凡事积极的元气新生。过度的积极常把病患的治疗搞乱，但经她照顾的伤病都会奇迹般痊愈。"},{"n":"鹫见 芹奈","s":1,"cv":"涼本あきほ","sc":"trinity","club":"救护骑士团","bd":"1/6","gr":"2年级","age":"16","h":156,"hobby":"去医院当志愿者","pg":"Vol.1 · P65","txt":"乐于助人，对健康过度担心而被称作「像妈妈」。讨厌纷争，但对扰乱和平的人会坚决对抗。"},{"n":"圆堂 志美子","s":3,"cv":"富田美憂","sc":"trinity","club":"图书委员会","bd":"11/30","gr":"1年级","age":"15","h":157,"hobby":"读书、制作书签","pg":"Vol.1 · P67","txt":"读遍图书馆海量藏书的书虫。逢人就想推荐「适合你口味」的书，热情得让人无法拒绝。"},{"n":"伊落 玛丽","s":2,"cv":"小澤亜李","sc":"trinity","club":"修女会","bd":"9/12","gr":"1年级","age":"15","h":151,"hobby":"祈祷、思考","pg":"Vol.1 · P68","txt":"虔诚温和、总带着笑意的少女，来找她谈心的人络绎不绝。她总觉得自己还不够，想快点成为出色的修女。"},{"n":"角楯 花凛","s":3,"cv":"沼倉愛美","sc":"millennium","club":"C&amp;C（代号02）","bd":"2/2","gr":"2年级","age":"16","h":170,"hobby":"清扫","pg":"Vol.1 · P69","txt":"负责后方火力支援的特工，C&amp;C 中最谨慎的一位。每天为管住鲁莽的明日奈与尼禄而费尽心力。"},{"n":"美甘 尼禄","s":3,"cv":"小清水亜美","sc":"millennium","club":"C&amp;C 队长（代号00）","bd":"8/17","gr":"3年级","age":"17","h":146,"hobby":"胜利","pg":"Vol.1 · P70","txt":"女仆装外罩极道夹克、看似不良的小孩，却是千年最强战力。代号00 是学生心中永不缺席的胜利象征。"},{"n":"一之濑 明日奈","s":1,"cv":"長谷川育美","sc":"millennium","club":"C&amp;C（代号01）","bd":"3/24","gr":"3年级","age":"17","h":167,"hobby":"袭击","pg":"Vol.1 · P72","txt":"动物般敏锐的直觉让她屡次渡过危机，却会轻信他人自曝身份、把可疑物一律报警。行为难以理解，但任务总能完成。"},{"n":"小涂 真纪","s":3,"cv":"三上枝織","sc":"millennium","club":"真理部","bd":"8/1","gr":"1年级","age":"15","h":149,"hobby":"涂鸦、游戏","pg":"Vol.1 · P73","txt":"爱涂鸦的淘气包，真理部的部徽正是她的手笔。乐天派想到就做，常给社团惹麻烦。"},{"n":"小钩 晴","s":2,"cv":"貝原怜奈","sc":"millennium","club":"真理部 工程师","bd":"4/19","gr":"2年级","age":"16","h":153,"hobby":"玩游戏、看电影","pg":"Vol.1 · P74","txt":"千年首屈一指的天才，最先进的机器多由她开发。不因才能自傲，愿意与大家打成一片、倾听烦恼。"},{"n":"音濑 小玉","s":1,"cv":"高川みな","sc":"millennium","club":"真理部","bd":"1/5","gr":"3年级","age":"17","h":158,"hobby":"无线通讯、窃听","pg":"Vol.1 · P75","txt":"专长窃听的奇怪少女。现实中内向、对后辈也会口吃，一上网却相当话痨。"},{"n":"各务 千寻","s":3,"cv":"山村響","sc":"millennium","club":"真理部 副部长","bd":"4/26","gr":"3年级","age":"17","h":160,"hobby":"购买电子产品","pg":"Vol.1 · P76","txt":"卓越的黑客，也是有常识的提醒者，真理部的道德模范。平时讲原则，真要用武时她亲自上阵在所不惜。"},{"n":"猫冢 响","s":3,"cv":"名塚佳織","sc":"millennium","club":"工程部","bd":"4/2","gr":"1年级","age":"15","h":154,"hobby":"购物、cosplay","pg":"Vol.1 · P77","txt":"不善社交与表达，却有超群的工程天赋。发明几乎完美，但每件都必带一个奇葩功能，让使用者无所适从。"},{"n":"丰见 小鸟","s":1,"cv":"篠原なるみ","sc":"millennium","club":"工程部","bd":"12/31","gr":"1年级","age":"15","h":151,"hobby":"谈天说地","pg":"Vol.1 · P79","txt":"一谈起物理与机械就停不下嘴的健谈少女。学院发生机械事故，她总是第一个赶到现场实况解说。"},{"n":"乙花 堇","s":3,"cv":"今井麻美","sc":"millennium","club":"训练部 部长","bd":"8/20","gr":"2年级","age":"16","h":167,"hobby":"健身、园艺","pg":"Vol.1 · P80","txt":"运动系少女，坚信肌肉与运动能解决世上一切问题，稍微有点四肢发达、头脑简单。"},{"n":"和泉元 艾米","s":3,"cv":"松永あかね","sc":"millennium","club":"特异现象搜查部","bd":"5/1","gr":"1年级","age":"15","h":167,"hobby":"发呆、听音乐","pg":"Vol.1 · P81","txt":"沉默寡言、难以捉摸，常无故站着发呆。唯独接到研讨会任务时，效率高得惊人。"},{"n":"早濑 优香","s":2,"cv":"春花らん","sc":"millennium","club":"研讨会 会计","bd":"3/14","gr":"2年级","age":"16","h":156,"hobby":"计算","pg":"Vol.1 · P82","txt":"理科强校中屈指可数的数学奇才，总领千年预算。特技是珠算——心情纠结时就拨算盘平复。"},{"n":"天童 爱丽丝","s":3,"cv":"田中美海","sc":"millennium","club":"游戏开发部","bd":"3/25","gr":"1年级","age":"?","h":152,"hobby":"玩游戏（特别是RPG）","pg":"Vol.1 · P83","txt":"在「废城」被发现、来历不明的少女，年龄等信息一无所知。重度游戏爱好者，说话基本由经典游戏台词组成，所以显得生硬。"},{"n":"才羽 绿","s":3,"cv":"高田憂希","sc":"millennium","club":"游戏开发部 插画师","bd":"12/8","gr":"1年级","age":"15","h":143,"hobby":"绘画","pg":"Vol.1 · P84","txt":"双胞胎妹妹，性格内向。原本与活泼的姐姐不合，因共同热爱游戏而意气相投。"},{"n":"才羽 桃井","s":2,"cv":"徳井青空","sc":"millennium","club":"游戏开发部 编剧","bd":"12/8","gr":"1年级","age":"15","h":143,"hobby":"打游戏","pg":"Vol.1 · P85","txt":"双胞胎姐姐，性格活泼开朗。与内向的妹妹因游戏热爱成为好伙伴，是部里最吵的那一个。"},{"n":"花冈 柚子","s":3,"cv":"寺澤百花","sc":"millennium","club":"游戏开发部 部长","bd":"8/12","gr":"1年级","age":"16","h":150,"hobby":"游戏制作","pg":"Vol.1 · P86","txt":"极不擅长与人打交道，几乎不外出，多数时间待在活动室的储物柜里。对游戏的热情非同寻常。"},{"n":"药子 沙耶","s":3,"cv":"田村ゆかり","sc":"shanhaijing","club":"炼丹术研究会","bd":"1/3","gr":"2年级","age":"16","h":149,"hobby":"研究","pg":"Vol.1 · P88","txt":"小学就取得六个学位的天才发明家，但比起天才，更多人以捣蛋鬼的形象记住她。小老鼠「鼠之助」是家人般的存在。"},{"n":"和乐 千世","s":2,"cv":"嶋村侑","sc":"hyakkiyako","club":"阴阳部","bd":"7/13","gr":"2年级","age":"16","h":159,"hobby":"俳句","pg":"Vol.1 · P89","txt":"天然呆的电波系少女。因喜欢传统文化加入阴阳部，那份神秘气息让她成为学生憧憬的对象，本人毫无察觉。"},{"n":"春日 椿","s":2,"cv":"白砂沙帆","sc":"hyakkiyako","club":"修行部 部长","bd":"2/3","gr":"2年级","age":"16","h":162,"hobby":"午睡","pg":"Vol.1 · P90","txt":"以「更安稳完美的睡眠」为修行目标，站坐吃饭都能睡着，人称「睡美人」。夜晚却会为保护学生而行动。"},{"n":"水羽 三森","s":3,"cv":"田中理恵","sc":"hyakkiyako","club":"修行部 副部长","bd":"3/15","gr":"2年级","age":"16","h":156,"hobby":"看少女漫画、做家务","pg":"Vol.1 · P91","txt":"开朗的笑容与文雅的举止广受爱戴。受少女漫画影响，一心想成为「大和抚子」，与椿一起以烹饪打扫修行。"},{"n":"朝比奈 菲娜","s":1,"cv":"木户衣吹","sc":"hyakkiyako","club":"祭典运营委员会","bd":"11/3","gr":"1年级","age":"17","h":165,"hobby":"看黑帮电影","pg":"Vol.1 · P92","txt":"向往黑道的侠气，开朗爽快。黑道知识全来自电影，所以言行有点怪；对梦想中的「快道」毫不犹豫地贯彻。"},{"n":"河和 静子","s":2,"cv":"森永千才","sc":"hyakkiyako","club":"祭典运营委员会 委员长","bd":"7/7","gr":"2年级","age":"16","h":153,"hobby":"可爱地接待客人、看板娘Punch","pg":"Vol.1 · P93","txt":"同时是传统咖啡店「百夜堂」的看板娘兼老板。为祭典与营业额倾尽全力，一松懈就原形毕露。"},{"n":"久田 泉奈","s":3,"cv":"阿澄佳奈","sc":"hyakkiyako","club":"忍术研究部","bd":"12/16","gr":"1年级","age":"15","h":155,"hobby":"学习忍术、保护主公","pg":"Vol.1 · P94","txt":"梦想成为基沃托斯最强的忍者。为此每天跟着老师守护（？）主公，夜以继日地挥汗。"},{"n":"狐坂 若藻","s":3,"cv":"斎藤千和","sc":"hyakkiyako","club":"停学中 / 七罪人","bd":"4/3","gr":"—","age":"18","h":161,"hobby":"破坏、掠夺","pg":"Vol.1 · P95","txt":"受停学处分、被送进矫正局又逃脱的「七罪人」之一。因无差别的大规模破坏被称作「灾厄之狐」，动机成谜；面具下的真面目传闻如鬼似妖。"},{"n":"连河 切里诺","s":3,"cv":"丹下桜","sc":"redwinter","club":"红冬事务局 学生会长","bd":"10/27","gr":"3年级","age":"?","h":128,"hobby":"肃清、打雪仗","pg":"Vol.1 · P96","txt":"孩子气的学生会长，权力欲极强。每周都会因「学生革命」垮台，又总能复位；假胡子是「权力与威严的象征」。"},{"n":"佐城 巴","s":1,"cv":"厚木那奈美","sc":"redwinter","club":"红冬事务局 秘书室长","bd":"11/10","gr":"3年级","age":"17","h":165,"hobby":"煽动群众","pg":"Vol.1 · P97","txt":"切里诺的亲信头目、话术达人，定期宣讲鼓动学生效忠。切里诺以为是领袖魅力感化了大家，其实巴只是盲目迷恋她。"},{"n":"天见 和香","s":1,"cv":"佐藤聡美","sc":"redwinter","club":"227号特别班","bd":"2/20","gr":"2年级","age":"16","h":147,"hobby":"天文观测","pg":"Vol.1 · P98","txt":"因「用望远镜跟踪偷窥」而被处分的留校察看学生。她渴望亲眼见证世上美丽的事物（老师也是其中之一），艰苦的生活让她有点小家子气。"},{"n":"合欢垣 吹雪","s":1,"cv":"平山笑美","sc":"valkyrie","club":"生活安全局","bd":"10/21","gr":"1年级","age":"15","h":148,"hobby":"填字游戏、听广播","pg":"Vol.1 · P100","txt":"向往悠闲公务员生活的散漫学生。处理投诉毫无诚意、敷衍了事，不为金钱名誉所动，最爱边吃甜甜圈边听广播。"},{"n":"枣 伊吕波","s":3,"cv":"福圆美里","sc":"gehenna","club":"万魔殿 议员","bd":"11/16","gr":"2年级","age":"16","h":151,"hobby":"读书、偷懒","pg":"Vol.2 · P17","txt":"讨厌麻烦，却被问题百出的格黑娜拖着走。口头禅是「真没办法」「好麻烦」，在吉祥物伊吹的治愈下继续处理业务。"},{"n":"古关 忧","s":3,"cv":"后藤沙绪里","sc":"trinity","club":"图书委员会 委员长","bd":"4/23","gr":"3年级","age":"17","h":165,"hobby":"读书、管理书籍、研究古籍","pg":"Vol.2 · P19","txt":"爱书却讨厌人类的「古书馆的魔术师」。闭门解读、管理古籍，古籍知识与技术都是一流。"},{"n":"杏山 和纱","s":2,"cv":"夏吉优子","sc":"trinity","club":"放学后甜点部","bd":"8/5","gr":"1年级","age":"15","h":155,"hobby":"「普普通通地」吃甜点","pg":"Vol.2 · P21","txt":"性格悠然安静，为了不显眼而默默跟随他人。常被卷进奇怪行动、吃尽苦头，却认为这些时光很宝贵。"},{"n":"春原 心奈","s":3,"cv":"五十岚裕美","sc":"shanhaijing","club":"梅花园 教官","bd":"6/1","gr":"1年级","age":"11","h":139,"hobby":"读绘本","pg":"Vol.2 · P27","txt":"本该读小学，却因卓越的学习能力获得教官权限。园生们喊她「心奈酱」，但她不太喜欢这个称呼。"},{"n":"勇美 枫","s":1,"cv":"加藤英美里","sc":"hyakkiyako","club":"修行部","bd":"7/9","gr":"1年级","age":"15","h":142,"hobby":"恶作剧（正在努力忍耐）、抓独角仙","pg":"Vol.2 · P29","txt":"原本是在乡下的捣蛋鬼，遇见椿与三森后立志成为「淑女」加入修行部。修行却总与麻烦相伴。"},{"n":"锭前 纱织","s":3,"cv":"石上静香","sc":"arius","club":"阿里乌斯特殊小队 队长","bd":"9/3","gr":"2年级","age":"17","h":167,"hobby":"—","pg":"Vol.2 · P37","txt":"为达目的不择手段，冷酷之下时而显露激情。游击战无人能敌，日常却很不谙世事；小队的战斗力出自她的训练。"},{"n":"风仓 萌绘","s":2,"cv":"井泽诗织","sc":"srt","club":"RABBIT小队（代号RABBIT3）","bd":"9/13","gr":"1年级","age":"15","h":163,"hobby":"放烟花","pg":"Vol.2 · P41","txt":"因憧憬 SRT 的强大火力而入学，校舍关闭后与小队员露宿公园。喜欢炸东西，能力毋庸置疑；重度甜食爱好者，嘴里总含着棒棒糖。"}],"lobby":[{"f":"l01","p":"P137","n":"黑见 芹香","t":"片刻小憩","q":"老师，来这边。要陪我一起坐坐吗？","d":"意料之外的片刻小憩。在摇晃的秋千之上与老师共度的安稳时光，让一直拼尽全力的芹香恢复了朝气。"},{"f":"l02","p":"P138","n":"小鸟游 星野","t":"水族馆！","q":"诶～好厉害。我还是第一次来这种地方。","d":"在海底隧道被最喜欢的鱼群包围的星野，展现出以往未曾见过的兴奋模样。"},{"f":"l03","p":"P140","n":"奥空 绫音","t":"绫音悲惨的修理剧","q":"……？……老师？您在那边，对吧？","d":"完成校舍修缮后正在洗脸的绫音，摘下眼镜的素颜在老师注视下泛起红潮。"},{"f":"l04","p":"P141","n":"陆八魔 阿露","t":"外部经营顾问的入职提议","q":"（呵呵，被我工作的样子迷住可就麻烦了哟？）","d":"想向老师展现聪明能干的社长姿态而爽快打电话，电话那端传来的却是……！？"},{"f":"l05","p":"P142","n":"浅黄 睦月","t":"来自某人的特别委托","q":"下次绝对要把你骗得团团转，敬请期待呢～！","d":"拖着老师东奔西跑帮忙处理便利屋委托的睦月，提出奇怪委托的人竟然是……！？"},{"f":"l06","p":"P145","n":"爱清 枫香","t":"今天是独属于老师的餐桌","q":"真是的，不注意健康是老师的坏习惯哟。","d":"为遮掩过劳的老师，日复一日用各种饭菜招待，某天听老师说「想吃家常菜」便动身前往。"},{"f":"l07","p":"P147","n":"黑馆 晴奈","t":"真正的美食","q":"不……对我而言这可是最为奢侈的瞬间了。","d":"在追求美食的路上踏入瓶颈的晴奈，与老师一起吃鲷鱼烧，脸上绽放笑容。"},{"f":"l08","p":"P149","n":"狮子堂 泉","t":"下意识地","q":"好吃的东西可要一起分着吃才行！","d":"用「喵～酱」款待饥肠辘辘的老师，一旁的泉却对着猫零食垂涎欲滴……！？"},{"f":"l09","p":"P150","n":"空崎 日奈","t":"有些神秘的夜晚","q":"和老师在一起，总感觉很心安。","d":"加班到深夜的日奈，疲劳感与老师陪伴的安心感交织，不经意间……。"},{"f":"l10","p":"P153","n":"由良木 濑名","t":"待命中","q":"能和老师这样在一起，说实话很开心。","d":"在事件现场待命的濑名，对特意赶来的老师道出最真实的心情。"},{"f":"l11","p":"P154","n":"阿慈谷 日富美","t":"偶然的外出","q":"街道明明一如既往，为什么看起来如此不同呢？","d":"计划被打乱的日富美偶然遇到无事可做的老师，两人一起在街上散步。"},{"f":"l12","p":"P157","n":"下江 小春","t":"你想干什么？","q":"（这，这种发展，在书上看到过好多次……！）","d":"一如往常沉溺于奇怪妄想的小春，老师却先迈前一步……！？"},{"f":"l13","p":"P161","n":"栗村 爱莉","t":"小小的约会","q":"多谢老师，今天也是幸福的一天呢。","d":"结束工作与考试后得以外出的爱莉，与老师在河边边吃冰淇淋边聊。"},{"f":"l14","p":"P163","n":"夏","t":"第三节课［实践：发掘］","q":"而且，这些都是从来没看到过的！！头一次见到的点心……！！","d":"对浪漫追求不懈的夏，找到充满珍稀点心之处，与老师同去。"},{"f":"l15","p":"P165","n":"鹫见 芹奈","t":"于那手心之中","q":"……这份情感，都是托了老师的福。","d":"得知老师身体不适的芹奈立即奔赴，却发现那是老师为慰劳芹奈而做的戏。"},{"f":"l16","p":"P166","n":"伊落 玛丽","t":"为您献上祈祷","q":"就是说，这是为了我们二人而做的祈祷……也说不定。","d":"在大圣堂为老师献上祈祷的玛丽，说出「只要老师幸福，自己也就幸福」。"},{"f":"l17","p":"P167","n":"角楯 花凛","t":"女仆咖啡厅！","q":"这、这种事……真的能算是奖励吗……？","d":"在女仆咖啡厅打工的花凛，解决了店长的烦恼后表示想要奖励，内容竟然是……？"},{"f":"l18","p":"P168","n":"美甘 尼禄","t":"在闪耀的夜晚","q":"欢迎，老师。这是只有我知道的特等席，欢迎你的到来！","d":"被邀请到从没告诉过任何人的秘密地点，在能远眺美丽夜景之处，又多了一个只属于二人的秘密。"},{"f":"l19","p":"P177","n":"和泉元 艾米","t":"穿搭的完成","q":"内衣也是衣服的一种，给别人看也没什么问题吧。","d":"为买新衣服叫来老师，但她要去的地方竟是内衣商店……！？"},{"f":"l20","p":"P180","n":"才羽 绿","t":"这是宝贵的回忆哦，老师","q":"今天的事情，要对姐姐……保密哦？","d":"与老师一起来到游戏中心而格外兴奋的绿，为救出心爱的玩偶立即开始挑战。"},{"f":"l21","p":"P185","n":"和乐 千世","t":"明月夜作一首俳句特别的","q":"啊……老师，你看。月色，真美啊。真的，很美……。","d":"为叹出打动人心的俳句而寻求灵感，与老师一同漫步各地，她似乎想到了什么……？"},{"f":"l22","p":"P190","n":"狐坂 若藻","t":"温婉的重逢","q":"小女子若藻，所作所为全都是为了能够像这样与亲爱的您相见……！","d":"无法抑制对老师的思念，本该依次排除（看起来）打算干扰二人关系的捣乱者，居然……。"},{"f":"l23","p":"P205","n":"药子 沙耶","t":"沙耶的美味餐厅","q":"变得美味起来吧～的说～。","d":"为消除使用了臭鱼干的新品拉面的强烈臭味，把各种药物与调料接连加入拉面中……！？"},{"f":"l24","p":"P210","n":"火宫 千夏","t":"独属于二人的","q":"将来……说不定，也会有这样的一天呢……","d":"作为回礼邀请老师来到豪华旅馆的千夏，二人一起进入包场的露天浴池，身心都得到了治愈。"}],"gal":{"art":[{"f":"a01","c":"主视图 1｜白子骑行","cap":"Vol.1 P7"},{"f":"a02","c":"2019 新年贺图｜睦月","cap":"Vol.1 P9 · Illust. 9ml"},{"f":"a03","c":"发行倒计时贺图","cap":"Vol.1 P13"},{"f":"a04","c":"活动「梦幻岛的捉迷藏」主视觉","cap":"Vol.1 P23","w":1},{"f":"a05","c":"插画","cap":"Vol.1 P24"},{"f":"a06","c":"插画","cap":"Vol.1 P28"}],"cg":[{"f":"g01","c":"阿比多斯·废校对策委员会","cap":"Vol.2 P215","w":1},{"f":"g02","c":"白子与芹香","cap":"Vol.2 P230"},{"f":"g03","c":"星空之下","cap":"Vol.2 P250"},{"f":"g04","c":"屏幕彼端的对话","cap":"Vol.2 P275"},{"f":"g05","c":"浮游的巨大构造体","cap":"Vol.2 P294"},{"f":"g06","c":"夜战","cap":"Vol.2 P300"},{"f":"g07","c":"海边的全员合影","cap":"Vol.2 P303","w":1},{"f":"g08","c":"向着不再后悔的明天","cap":"Vol.2 P309"}],"design":[{"f":"d01","c":"角色与敌方机械设定","cap":"Vol.1 P241"},{"f":"d02","c":"便利屋68 武装分解","cap":"Vol.1 P250","w":1},{"f":"d03","c":"圣三一 制服与武器","cap":"Vol.1 P260"},{"f":"d04","c":"角色 Q 版与配件","cap":"Vol.1 P270"},{"f":"d05","c":"阿里乌斯小队 制服","cap":"Vol.2 P170"},{"f":"d06","c":"白袍小队 武装分解","cap":"Vol.2 P185","w":1}],"logo":[{"f":"p01","c":"夏莱、联邦学生会、十字神名与凯撒集团","cap":"Vol.1 P280","w":1},{"f":"p02","c":"八所学园的校徽","cap":"Vol.1 P281","w":1},{"f":"p03","c":"各社团标志（一）","cap":"Vol.1 P282","w":1},{"f":"p04","c":"各社团标志（二）","cap":"Vol.1 P283","w":1}]}},"jp":{"schools":[{"id":"abydos","cn":"アビドス高等学校","sn":"アビドス","en":"ABYDOS","tone":"#12949c","seal":"ア","k":"砂漠の復興者"},{"id":"gehenna","cn":"ゲヘナ学園","sn":"ゲヘナ","en":"GEHENNA","tone":"#e0493f","seal":"ゲ","k":"自由と混沌の街"},{"id":"trinity","cn":"トリニティ総合学園","sn":"トリニティ","en":"TRINITY","tone":"#4f7fd6","seal":"ト","k":"秩序と信仰"},{"id":"millennium","cn":"ミレニアムサイエンススクール","sn":"ミレニアム","en":"MILLENNIUM","tone":"#3196d2","seal":"ミ","k":"技術と天才"},{"id":"shanhaijing","cn":"山海経高級中学校","sn":"山海経","en":"SHANHAIJING","tone":"#2b7f70","seal":"山","k":"東洋の古韻"},{"id":"hyakkiyako","cn":"百鬼夜行連合学院","sn":"百鬼夜行","en":"HYAKKIYAKO","tone":"#c2477b","seal":"百","k":"祭りと伝承"},{"id":"redwinter","cn":"レッドウィール連邦学園","sn":"レッドウィール","en":"RED WINTER","tone":"#b23b48","seal":"レ","k":"厳寒と革命"},{"id":"valkyrie","cn":"ヴァルキューレ警察学校","sn":"ヴァルキューレ","en":"VALKYRIE","tone":"#3d5a80","seal":"ヴ","k":"治安と怠惰"},{"id":"arius","cn":"アリウス分校","sn":"アリウス","en":"ARIUS","tone":"#6f6886","seal":"リ","k":"廃墟の特殊小隊"},{"id":"srt","cn":"SRT特殊学園","sn":"SRT","en":"SRT","tone":"#455f8e","seal":"S","k":"公園の特務"}],"chars":[{"n":"砂狼シロコ","s":3,"cv":"小倉唯","sc":"abydos","club":"対策委員会","bd":"5/16","gr":"2年","age":"16","h":156,"hobby":"ジョギング、体力トレーニング、ロードバイク","pg":"Vol.1 · P34","txt":"運動が大好きなアビドス対策委員会の突撃隊長。普段は無口で表情もほとんど動かないけれど、誰よりもアビドスを大切にしている。学園の復興のためには手段を選ばず、ときどき無茶な提案をしてくる。"},{"n":"黒見セリカ","s":2,"cv":"大橋彩香","sc":"abydos","club":"対策委員会","bd":"6/25","gr":"1年","age":"15","h":153,"hobby":"貯金、アルバイト","pg":"Vol.1 · P35","txt":"愚痴が多く、感情を隠さない会計担当。口では「こんなボロ校舎、さっさと潰れればいい」と言いながら、みんなに隠れてアルバイトをし、借金を返している。学園への想いは誰よりも深い。"},{"n":"小鳥遊ホシノ","s":3,"cv":"花守ゆみり","sc":"abydos","club":"対策委員会","bd":"1/2","gr":"3年","age":"17","h":145,"hobby":"昼寝、ふざけること","pg":"Vol.1 · P36","txt":"元・生徒会副会長で、いまは対策委員会の委員長を務めるやる気ゼロの少女。口調はおじさんっぽい。仕事より遊びが好きだが、戦場では仲間を守るために真っ先に飛び出す。"},{"n":"十六夜ノノミ","s":2,"cv":"三浦千幸","sc":"abydos","club":"対策委員会","bd":"9/1","gr":"2年","age":"16","h":160,"hobby":"買い物","pg":"Vol.1 · P37","txt":"感情豊かで優しい、委員会のまとめ役であり精神的な支柱。実はお嬢様で、委員会のおやつ代の多くは彼女のお小遣いから出ている。"},{"n":"奥空アヤネ","s":2,"cv":"原田彩楓","sc":"abydos","club":"対策委員会","bd":"11/12","gr":"1年","age":"15","h":153,"hobby":"家計簿、骨董品集め","pg":"Vol.1 · P38","txt":"真面目で堅実な書記。ルールと原則を重んじ、アビドスの復興のために全力を尽くす。委員長がサボると最初にため息をつくのは、いつも彼女だ。"},{"n":"陸八魔アル","s":3,"cv":"近藤玲奈","sc":"gehenna","club":"便利屋68 社長","bd":"3/12","gr":"2年","age":"16","h":160,"hobby":"経営学の勉強","pg":"Vol.1 · P39","txt":"自称・社長の少女。ゲヘナの自由をいいことに、やりたい放題の仕事を請けている。かっこいい悪党に見えたくて背伸びするが、不器用ですぐ素が出る。"},{"n":"浅黄ムツキ","s":2,"cv":"大久保瑠美","sc":"gehenna","club":"便利屋68","bd":"7/29","gr":"2年","age":"16","h":144,"hobby":"爆弾集め","pg":"Vol.1 · P40","txt":"アルと幼なじみの小悪魔。悪さを楽しみ、事件が起きると嬉しそうにする。アルが虚勢を張っている瞬間を、誰よりもよく分かっている。"},{"n":"鬼方カヨコ","s":2,"cv":"藤井ゆきよ","sc":"gehenna","club":"便利屋68 課長","bd":"3/17","gr":"3年","age":"18","h":157,"hobby":"音楽CD集め","pg":"Vol.1 · P41","txt":"悪気はないのに、生まれつきの強面のせいで不良扱いされる。無口なのが祟って怖い印象が再生産されるだけで、実はただの照れ屋。"},{"n":"伊草ハルカ","s":1,"cv":"石飛恵里花","sc":"gehenna","club":"便利屋68","bd":"5/13","gr":"1年","age":"15","h":157,"hobby":"雑草を育てること","pg":"Vol.1 · P42","txt":"幼い頃からいじめられ、アルに助けられて便利屋に加わった。気弱で自己評価が低いのに、突如として過激なことを口にする——一行でいちばん怖いのは彼女だ。"},{"n":"愛清フウカ","s":2,"cv":"ファイルーズあい","sc":"gehenna","club":"給食部","bd":"4/30","gr":"2年","age":"16","h":159,"hobby":"家庭料理、お弁当作り","pg":"Vol.1 · P43","txt":"学園全体のために大量の食事を作る、優しく働き者な少女。食堂の人手不足で腕を過小評価されているが、それでも毎日きちんと作っている。"},{"n":"牛牧ジュリ","s":1,"cv":"田辺留依","sc":"gehenna","club":"給食部","bd":"10/20","gr":"1年","age":"15","h":170,"hobby":"自作料理の研究","pg":"Vol.1 · P44","txt":"料理の腕は「下手」を飛び越えて「破壊的」。ほぼ戦力にならないが、フウカの指導のもと今日も努力している。"},{"n":"鰐渕アカリ","s":2,"cv":"森嶋優花","sc":"gehenna","club":"美食研究会","bd":"12/9","gr":"3年","age":"17","h":167,"hobby":"大食い","pg":"Vol.1 · P45","txt":"見た目はおとなしいが、キヴォトスの大食い大会で連勝中の猛者。ここぞという時には容赦しない。"},{"n":"黒舘ハルナ","s":3,"cv":"田所あずさ","sc":"gehenna","club":"美食研究会 会長","bd":"3/1","gr":"3年","age":"17","h":163,"hobby":"美味を探すこと","pg":"Vol.1 · P46","txt":"高雅なお嬢様に見えて、食べ物が絡むと理性を失う熱血美食家。胃は小さく、もつ鍋のような脂っこいものが好物。"},{"n":"獅子堂イズミ","s":3,"cv":"久保ユリカ","sc":"gehenna","club":"美食研究会","bd":"5/11","gr":"2年","age":"16","h":161,"hobby":"奇抜な料理を作って食べること","pg":"Vol.1 · P48","txt":"食べ物なら何でも歓迎の食いしん坊。他の人が避けるような奇妙な料理も、彼女の胃袋にかかれば空になる。"},{"n":"空崎ヒナ","s":3,"cv":"広橋涼","sc":"gehenna","club":"風紀委員会 委員長","bd":"2/19","gr":"3年","age":"17","h":142,"hobby":"睡眠、休息","pg":"Vol.1 · P49","txt":"怒らずとも威のある委員長。面倒くさがりだが、校則に関しては厳格。戦場では冷静かつ迅速で、その戦闘力ゆえ敵対組織に最も会いたくない相手とされる。"},{"n":"銀鏡イオリ","s":3,"cv":"佐倉綾音","sc":"gehenna","club":"風紀委員会 突撃隊長","bd":"11/8","gr":"2年","age":"16","h":157,"hobby":"巡回、大きな声を出すこと","pg":"Vol.1 · P50","txt":"冷徹なエリート。規則違反を見つければ、圧倒的な力でその場で罰する。判断力はあるが、敵を見ると突っ込んですぐ罠にはまる。"},{"n":"火宮チナツ","s":1,"cv":"香月はるか","sc":"gehenna","club":"風紀委員会 救護担当","bd":"8/22","gr":"1年","age":"15","h":159,"hobby":"哲学書を読むこと","pg":"Vol.1 · P51","txt":"規則・規律・手続きを重んじる数少ない常識派。アコやイオリが暴走すると必ず止めに入る。物言いは硬いが、小動物を見ると骨抜きになる。"},{"n":"天雨アコ","s":3,"cv":"高野麻里佳","sc":"gehenna","club":"風紀委員会 行政官","bd":"12/22","gr":"3年","age":"17","h":165,"hobby":"ヒナ委員長のお世話","pg":"Vol.1 · P52","txt":"委員長の秘書のような存在。親しげに見えて、違反者には容赦しない。「ヒナのペット」と呼ばれても、本人はまったく気にしていない。"},{"n":"阿慈谷ヒフミ","s":3,"cv":"本渡楓","sc":"trinity","club":"補習部","bd":"11/27","gr":"2年","age":"16","h":158,"hobby":"ペロログッズ集め、可愛いもの集め、買い物、友達と話すこと","pg":"Vol.1 · P54","txt":"感情が細やかで、容姿も成績も普通の穏やかな少女。よく人の悩みを聞き、その場の空気に流されて一緒に騒いでしまう。"},{"n":"浦和ハナコ","s":2,"cv":"豊田萌絵","sc":"trinity","club":"補習部","bd":"1/3","gr":"2年","age":"16","h":161,"hobby":"ぶらぶらすること","pg":"Vol.1 · P56","txt":"見た目は清楚なお嬢様だが、口を開けば驚くべきことを言う問題児。補習部の面々は、彼女の話を聞くたびに落ち着かない。"},{"n":"下江コハル","s":3,"cv":"赤尾ひかる","sc":"trinity","club":"補習部（元・正義実現委員会）","bd":"4/16","gr":"1年","age":"15","h":148,"hobby":"妄想、雑誌集め","pg":"Vol.1 · P57","txt":"自分ではエリートのつもりだが、授業にはまったくついていけていない。成績不振で補習部へ回され、いつも一人で赤面している。"},{"n":"剣先ツルギ","s":3,"cv":"小林ゆう","sc":"trinity","club":"正義実現委員会 委員長","bd":"6/24","gr":"3年","age":"17","h":162,"hobby":"映画鑑賞、読書（恋愛小説）","pg":"Vol.1 · P58","txt":"トリニティの戦略兵器。好戦的で、気に入らなければ壊す。ハスミが運営を支えているおかげで回っており、先生の前では小猫のように大人しい。"},{"n":"羽川ハスミ","s":2,"cv":"瀬戸麻沙美","sc":"trinity","club":"正義実現委員会 戦術指揮官","bd":"12/12","gr":"3年","age":"17","h":179,"hobby":"読書、人間観察","pg":"Vol.1 · P59","txt":"狂乱の委員長に代わる実質的な指揮官。淑やかで知的な優等生に見えて、実は生真面目な正義実現委員会の一人。いちばん冷静だが、ときどき無茶をする。"},{"n":"静山マシロ","s":3,"cv":"鬼頭明里","sc":"trinity","club":"正義実現委員会","bd":"6/5","gr":"1年","age":"15","h":155,"hobby":"高いところに登ること、観察日記","pg":"Vol.1 · P60","txt":"背丈より長い狙撃銃を抱えて、黙々と火力支援を担う。口数は少ないが孤立しているわけではなく、正義の話になるとよく喋る。"},{"n":"栗村アイリ","s":2,"cv":"杉村ちか子","sc":"trinity","club":"放課後スイーツ部","bd":"1/30","gr":"1年","age":"15","h":160,"hobby":"美味しいスイーツ探し、お茶会","pg":"Vol.1 · P61","txt":"明るく気さくな部員。友達とおやつを食べながら話す時間を、何より大切にしている。最近はチョコミントにはまっている。"},{"n":"伊原木ヨシミ","s":1,"cv":"真野あゆみ","sc":"trinity","club":"放課後スイーツ部","bd":"8/29","gr":"1年","age":"15","h":146,"hobby":"イベント参加、限定スイーツ集め","pg":"Vol.1 · P62","txt":"小柄な体を気にしていて、怯えた小動物のよう。考えがすぐ顔に出るので、みんなに可愛がられる。限定スイーツ巡りが最高の瞬間。"},{"n":"朝顔ハナエ","s":2,"cv":"優木かな","sc":"trinity","club":"救護騎士団","bd":"5/12","gr":"1年","age":"15","h":150,"hobby":"ダンス、チアリーディング","pg":"Vol.1 · P64","txt":"何にでも前向きな元気な新入生。張り出しすぎて治療を混乱させることもあるが、彼女が看た傷は不思議と治る。"},{"n":"鷲見セリナ","s":1,"cv":"涼本あきほ","sc":"trinity","club":"救護騎士団","bd":"1/6","gr":"2年","age":"16","h":156,"hobby":"病院でボランティア","pg":"Vol.1 · P65","txt":"人の世話を焼き、健康を過度に心配するので「お母さんみたい」と言われる。争いは苦手だが、平和を乱す相手には断固として立ち向かう。"},{"n":"円堂シミコ","s":3,"cv":"富田美憂","sc":"trinity","club":"図書委員会","bd":"11/30","gr":"1年","age":"15","h":157,"hobby":"読書、しおり作り","pg":"Vol.1 · P67","txt":"図書館の蔵書を読み破った本の虫。会う人ごとに「あなたの好みに合う本」を勧めずにはいられない。"},{"n":"伊落マリー","s":2,"cv":"小澤亜李","sc":"trinity","club":"シスター会","bd":"9/12","gr":"1年","age":"15","h":151,"hobby":"祈り、考えること","pg":"Vol.1 · P68","txt":"敬虔で穏やか、いつも微笑んでいる少女。相談に来る人が絶えない。自分はまだ足りないと思い、早く立派なシスターになりたいと願っている。"},{"n":"角楯カリン","s":3,"cv":"沼倉愛美","sc":"millennium","club":"C&amp;C（02）","bd":"2/2","gr":"2年","age":"16","h":170,"hobby":"掃除","pg":"Vol.1 · P69","txt":"後方火力支援を担うエージェントで、C&amp;Cでいちばん慎重な一人。毎日、無鉄砲なアスナとネルを抑えるのに気を揉んでいる。"},{"n":"美甘ネル","s":3,"cv":"小清水亜美","sc":"millennium","club":"C&amp;C 隊長（00）","bd":"8/17","gr":"3年","age":"17","h":146,"hobby":"勝利","pg":"Vol.1 · P70","txt":"メイド服の上に極道ジャケットを羽織った、不良に見える子供。だがミレニアム最強の戦力で、コード00は生徒たちにとって不在にならない勝利の象徴。"},{"n":"一之瀬アスナ","s":1,"cv":"長谷川育美","sc":"millennium","club":"C&amp;C（01）","bd":"3/24","gr":"3年","age":"17","h":167,"hobby":"奇襲","pg":"Vol.1 · P72","txt":"動物のような勘で何度も危機を抜けるが、人を信じすぎて自分から正体を明かし、怪しいものは全部通報する。理解しにくいが、任務は必ず果たす。"},{"n":"小塗マキ","s":3,"cv":"三上枝織","sc":"millennium","club":"ヴェリタス","bd":"8/1","gr":"1年","age":"15","h":149,"hobby":"落書き、ゲーム","pg":"Vol.1 · P73","txt":"落書き好きのいたずらっ子。ヴェリタスの部章は彼女の筆によるもの。思いついたらすぐやるので、よく部に迷惑をかける。"},{"n":"小鈎ハレ","s":2,"cv":"貝原怜奈","sc":"millennium","club":"ヴェリタス エンジニア","bd":"4/19","gr":"2年","age":"16","h":153,"hobby":"ゲーム、映画鑑賞","pg":"Vol.1 · P74","txt":"ミレニアム随一の天才で、最先端の機械の多くは彼女が開発した。才能を鼻にかけず、みんなと打ち解けて悩みも聞く。"},{"n":"音瀬コタマ","s":1,"cv":"高川みな","sc":"millennium","club":"ヴェリタス","bd":"1/5","gr":"3年","age":"17","h":158,"hobby":"無線通信、盗聴","pg":"Vol.1 · P75","txt":"盗聴を得意とする変わった少女。現実では内向的で後輩にもどもるが、ネット上ではよく喋る。"},{"n":"各務チヒロ","s":3,"cv":"山村響","sc":"millennium","club":"ヴェリタス 副部長","bd":"4/26","gr":"3年","age":"17","h":160,"hobby":"電子機器の買い物","pg":"Vol.1 · P76","txt":"卓越したハッカーであり、常識を教えてくれる提醒役。ヴェリタスの道徳の模範で、普段は原則を説くが、いざという時は自分から前線に出る。"},{"n":"猫塚ヒビキ","s":3,"cv":"名塚佳織","sc":"millennium","club":"エンジニア部","bd":"4/2","gr":"1年","age":"15","h":154,"hobby":"買い物、コスプレ","pg":"Vol.1 · P77","txt":"人付き合いも言葉も苦手だが、工学の才能は抜群。発明はほぼ完璧なのに、必ず一つ奇妙な機能が付いていて、使う側は困惑する。"},{"n":"豊見コトリ","s":1,"cv":"篠原なるみ","sc":"millennium","club":"エンジニア部","bd":"12/31","gr":"1年","age":"15","h":151,"hobby":"おしゃべり","pg":"Vol.1 · P79","txt":"物理と機械の話になると止まらない、おしゃべりな少女。学園で機械事故が起きると、必ず最初に現場へ駆けつけて実況する。"},{"n":"乙花スミレ","s":3,"cv":"今井麻美","sc":"millennium","club":"トレーニング部 部長","bd":"8/20","gr":"2年","age":"16","h":167,"hobby":"筋トレ、園芸","pg":"Vol.1 · P80","txt":"スポーツ少女。筋肉と運動で世の中のすべてを解決できると信じており、少し頭より体が先に出る。"},{"n":"和泉元エイミ","s":3,"cv":"松永あかね","sc":"millennium","club":"特殊現象捜査部","bd":"5/1","gr":"1年","age":"15","h":167,"hobby":"ぼんやりすること、音楽を聴くこと","pg":"Vol.1 · P81","txt":"無口で掴みどころがなく、よく理由もなく立ち尽くしてぼんやりしている。セミナーの任務のときだけは、驚くほど効率的。"},{"n":"早瀬ユウカ","s":2,"cv":"春花らん","sc":"millennium","club":"セミナー 会計","bd":"3/14","gr":"2年","age":"16","h":156,"hobby":"計算","pg":"Vol.1 · P82","txt":"理系の名門でも指折りの数学の天才で、ミレニアムの予算を一手に握る。特技はそろばん——悩んだときはそろばんを弾いて落ち着く。"},{"n":"天童アリス","s":3,"cv":"田中美海","sc":"millennium","club":"ゲーム開発部","bd":"3/25","gr":"1年","age":"?","h":152,"hobby":"ゲーム（とくにRPG）","pg":"Vol.1 · P83","txt":"「廃城」で見つかった素性不明の少女。年齢など一切分からない。重度のゲーム好きで、話のほとんどが名作ゲームの台詞なので少し硬い。"},{"n":"才羽ミドリ","s":3,"cv":"高田憂希","sc":"millennium","club":"ゲーム開発部 イラスト","bd":"12/8","gr":"1年","age":"15","h":143,"hobby":"絵を描くこと","pg":"Vol.1 · P84","txt":"双子の妹で内向的。明るい姉とは最初は合わなかったが、ゲームへの共通の情熱で意気投合した。"},{"n":"才羽モモイ","s":2,"cv":"徳井青空","sc":"millennium","club":"ゲーム開発部 シナリオ","bd":"12/8","gr":"1年","age":"15","h":143,"hobby":"ゲームを遊ぶこと","pg":"Vol.1 · P85","txt":"双子の姉で明るく活発。内向的な妹とは正反対だが、ゲームへの熱で良き相棒になった。部でいちばん騒がしい。"},{"n":"花岡ユズ","s":3,"cv":"寺澤百花","sc":"millennium","club":"ゲーム開発部 部長","bd":"8/12","gr":"1年","age":"16","h":150,"hobby":"ゲーム制作","pg":"Vol.1 · P86","txt":"人付き合いが極端に苦手で、ほとんど外に出ず、たいてい部室のロッカーの中にいる。ゲームへの情熱は並外れている。"},{"n":"薬子サヤ","s":3,"cv":"田村ゆかり","sc":"shanhaijing","club":"錬丹術研究会","bd":"1/3","gr":"2年","age":"16","h":149,"hobby":"研究","pg":"Vol.1 · P88","txt":"小学生で六つの学位を取った天才発明家。だが天才より「いたずらっ子」の印象が強い。小鼠「ねずみのすけ」は家族のような存在。"},{"n":"和楽チセ","s":2,"cv":"嶋村侑","sc":"hyakkiyako","club":"陰陽部","bd":"7/13","gr":"2年","age":"16","h":159,"hobby":"俳句","pg":"Vol.1 · P89","txt":"天然で電波な少女。伝統文化が好きで陰陽部に入り、その神秘的な雰囲気で生徒の憧れの的になっているが、本人は気づいていない。"},{"n":"春日ツバキ","s":2,"cv":"白砂沙帆","sc":"hyakkiyako","club":"修行部 部長","bd":"2/3","gr":"2年","age":"16","h":162,"hobby":"昼寝","pg":"Vol.1 · P90","txt":"「より安らかで完璧な眠り」を修行の目標に掲げ、立っても座っても食べながらでも眠れる「眠り姫」。夜は生徒を守るために動く。"},{"n":"水羽ミモリ","s":3,"cv":"田中理恵","sc":"hyakkiyako","club":"修行部 副部長","bd":"3/15","gr":"2年","age":"16","h":156,"hobby":"少女漫画、家事","pg":"Vol.1 · P91","txt":"明るい笑顔と上品な振る舞いで慕われる。少女漫画の影響で「大和撫子」を目指し、ツバキと一緒に料理と掃除で修行している。"},{"n":"朝比奈フィーナ","s":1,"cv":"木戸衣吹","sc":"hyakkiyako","club":"お祭り運営委員会","bd":"11/3","gr":"1年","age":"17","h":165,"hobby":"ヤクザ映画を見ること","pg":"Vol.1 · P92","txt":"任侠の世界に憧れる、明るく豪快な性格。ヤクザの知識は映画から得たものなので言動が少しズレている。夢の「快道」には迷わず突き進む。"},{"n":"河和シズコ","s":2,"cv":"森永千才","sc":"hyakkiyako","club":"お祭り運営委員会 委員長","bd":"7/7","gr":"2年","age":"16","h":153,"hobby":"可愛く接客すること、看板娘パンチ","pg":"Vol.1 · P93","txt":"老舗喫茶「百夜堂」の看板娘にして店主。お祭りと売上のために全力を尽くし、気を抜くと素が出る。"},{"n":"久田イズナ","s":3,"cv":"阿澄佳奈","sc":"hyakkiyako","club":"忍術研究部","bd":"12/16","gr":"1年","age":"15","h":155,"hobby":"忍術の修行、主君を守ること","pg":"Vol.1 · P94","txt":"キヴォトス最強の忍者を目指す。そのために毎日、先生と一緒に（？）主君を守りながら汗を流している。"},{"n":"狐坂ワカモ","s":3,"cv":"斎藤千和","sc":"hyakkiyako","club":"停学中／七罪人","bd":"4/3","gr":"—","age":"18","h":161,"hobby":"破壊、略奪","pg":"Vol.1 · P95","txt":"停学処分を受け、更生局へ送られては逃げ出した「七罪人」の一人。無差別の大規模破壊から「厄災の狐」と呼ばれる。動機は不明で、仮面の下は鬼か妖かと噂される。"},{"n":"連河チェリノ","s":3,"cv":"丹下桜","sc":"redwinter","club":"レッドウィール事務局 生徒会長","bd":"10/27","gr":"3年","age":"?","h":128,"hobby":"粛清、雪合戦","pg":"Vol.1 · P96","txt":"子供っぽい生徒会長で、権力欲は非常に強い。毎週「生徒革命」で失脚しては、なぜか復帰する。付け髭は「権力と威厳の象徴」。"},{"n":"佐城トモエ","s":1,"cv":"厚木那奈美","sc":"redwinter","club":"レッドウィール事務局 秘書室長","bd":"11/10","gr":"3年","age":"17","h":165,"hobby":"大衆を扇動すること","pg":"Vol.1 · P97","txt":"チェリノの側近にして話術の達人。定期的に演説をして生徒たちを焚きつける。チェリノは自分のカリスマに惹かれたと思っているが、実際はトモエが盲目的に惚れているだけ。"},{"n":"天見ノドカ","s":1,"cv":"佐藤聡美","sc":"redwinter","club":"227号特別班","bd":"2/20","gr":"2年","age":"16","h":147,"hobby":"天体観測","pg":"Vol.1 · P98","txt":"「望遠鏡でストーカー行為」で処分され、居残り観察を命じられた生徒。この世の美しいもの（先生もその一人）を自分の目で見たいと願っている。苦しい生活のせいで少しせこい。"},{"n":"合歓垣フブキ","s":1,"cv":"平山笑美","sc":"valkyrie","club":"生活安全局","bd":"10/21","gr":"1年","age":"15","h":148,"hobby":"クロスワード、ラジオ","pg":"Vol.1 · P100","txt":"のんびりした公務員生活に憧れる、だらしない生徒。苦情処理はやる気ゼロでいい加減。金や名誉には動じず、ドーナツを食べながらラジオを聞くのが何より好き。"},{"n":"棗イロハ","s":3,"cv":"福円美里","sc":"gehenna","club":"万魔殿 議員","bd":"11/16","gr":"2年","age":"16","h":151,"hobby":"読書、サボること","pg":"Vol.2 · P17","txt":"面倒くさがりなのに、問題だらけのゲヘナに振り回されている。口癖は「仕方ない」「めんどくさい」。マスコットのイブキに癒やされながら、今日も業務をこなす。"},{"n":"古関ウイ","s":3,"cv":"後藤沙緒里","sc":"trinity","club":"図書委員会 委員長","bd":"4/23","gr":"3年","age":"17","h":165,"hobby":"読書、書架の管理、古書の研究","pg":"Vol.2 · P19","txt":"本は好きだが人間は苦手な「古書館の魔術師」。閉じこもって古書を解読・管理し、その知識と技術は一流。"},{"n":"杏山カズサ","s":2,"cv":"夏吉優子","sc":"trinity","club":"放課後スイーツ部","bd":"8/5","gr":"1年","age":"15","h":155,"hobby":"「普通に」スイーツを食べること","pg":"Vol.2 · P21","txt":"のんびりして静かな性格。目立たないように誰かの後ろを黙ってついていく。変わった行動に巻き込まれて苦労するが、その時間を大切だと思っている。"},{"n":"春原ココナ","s":3,"cv":"五十嵐裕美","sc":"shanhaijing","club":"梅園 教官","bd":"6/1","gr":"1年","age":"11","h":139,"hobby":"絵本を読むこと","pg":"Vol.2 · P27","txt":"本来は小学生のはずが、卓越した学習能力で教官の権限を得た。園児たちは「シュンちゃん」と呼ぶが、本人はあまり好きではない。"},{"n":"勇美カエデ","s":1,"cv":"加藤英美里","sc":"hyakkiyako","club":"修行部","bd":"7/9","gr":"1年","age":"15","h":142,"hobby":"いたずら（我慢中）、カブトムシ捕り","pg":"Vol.2 · P29","txt":"もとは田舎のいたずらっ子。ツバキとミモリに出会って「淑女」を目指し、修行部に入った。だが修行はいつもトラブルと共にある。"},{"n":"錠前サオリ","s":3,"cv":"石上静香","sc":"arius","club":"アリウス特殊小隊 隊長","bd":"9/3","gr":"2年","age":"17","h":167,"hobby":"—","pg":"Vol.2 · P37","txt":"目的のためには手段を選ばない冷徹さと、ときおり覗く激情。ゲリラ戦では敵なしだが、日常はからきし不慣れ。小隊の戦闘力は彼女の訓練の賜物。"},{"n":"風倉モエ","s":2,"cv":"井澤詩織","sc":"srt","club":"RABBIT小隊（RABBIT3）","bd":"9/13","gr":"1年","age":"15","h":163,"hobby":"花火","pg":"Vol.2 · P41","txt":"SRTの火力に憧れて入学したが、校舎が閉鎖されて小隊の仲間と公園で寝ている。爆破が好きで腕は確か。甘いもの好きで、いつも棒付きキャンディを咥えている。"}],"lobby":[{"f":"l01","p":"P137","n":"黒見セリカ","t":"ひとときの休憩","q":"先生、こっちに来て。一緒に座ってくれますか？","d":"予想外のひととき。揺れるブランコの上で先生と過ごした穏やかな時間が、全力で走り続けてきたセリカに元気を取り戻させた。"},{"f":"l02","p":"P138","n":"小鳥遊ホシノ","t":"水族館！","q":"へえ～すごいね。こんなところ、初めて来たよ。","d":"海底トンネルで大好きな魚たちに囲まれて、ホシノは今まで見せたことのない興奮した表情を見せた。"},{"f":"l03","p":"P140","n":"奥空アヤネ","t":"アヤネの悲惨な修理劇","q":"……？……先生？そこにいますよね？","d":"校舎の修繕を終えて顔を洗っていたアヤネ。眼鏡を外した素顔が、先生の視線で赤く染まる。"},{"f":"l04","p":"P141","n":"陸八魔アル","t":"外部経営コンサルの就任提案","q":"（ふふっ、私の仕事ぶりに惚れちゃったら困るわよ？）","d":"腕の立つ社長に見えたくて勢いよく電話をかけたアル。しかし受話口から聞こえたのは……！？"},{"f":"l05","p":"P142","n":"浅黄ムツキ","t":"とある人物からの特別依頼","q":"次こそ絶対に騙してあげるから、楽しみにしててね～！","d":"先生を連れ回して便利屋の依頼を手伝わせたムツキ。奇妙な依頼を持ち込んだ人物は、まさかの……！？"},{"f":"l06","p":"P145","n":"愛清フウカ","t":"今日は先生だけの食卓","q":"もう、健康を気にしないのは先生の悪い癖ですよ。","d":"働きすぎの先生を隠すため、日々いろいろな料理でもてなしてきたある日。「家庭料理が食べたい」と言われて、フウカは動き出す。"},{"f":"l07","p":"P147","n":"黒舘ハルナ","t":"本当の美食","q":"いえ……私にとっては、これこそが最も贅沢な瞬間なのです。","d":"美食を求める道で行き詰まったハルナ。先生と一緒に食べたたい焼きに、彼女の顔がほころぶ。"},{"f":"l08","p":"P149","n":"獅子堂イズミ","t":"つい出来心で","q":"おいしいものは分けて食べないとね！","d":"「にゃーちゃん」で空腹の先生をもてなしたイズミ。その隣では、イズミ自身が猫のおやつに釘付けで……！？"},{"f":"l09","p":"P150","n":"空崎ヒナ","t":"少し不思議な夜","q":"先生と一緒にいると、なんだか安心する。","d":"深夜まで残業したヒナ。疲れと、先生がそばにいる安心感が混ざり合って、思わず……。"},{"f":"l10","p":"P153","n":"由良木セナ","t":"待機中","q":"先生とこうしていられるのは、正直うれしいです。","d":"事件現場で待機していたセナ。わざわざ駆けつけた先生に、本音をこぼす。"},{"f":"l11","p":"P154","n":"阿慈谷ヒフミ","t":"ふらりと外出","q":"街はいつも通りなのに、どうしてこんなに違って見えるんでしょう？","d":"予定が崩れてしまったヒフミが、やることもなくぶらぶらしていた先生と偶然に出会い、二人で街を歩く。"},{"f":"l12","p":"P157","n":"下江コハル","t":"何を考えてるの？","q":"（こ、これは、本で何度も見た展開……！）","d":"いつものように奇怪な妄想に浸るコハル。しかし先生の方が先に一歩踏み出して……！？"},{"f":"l13","p":"P161","n":"栗村アイリ","t":"小さなデート","q":"ありがとう先生、今日も幸せな一日でした。","d":"仕事と試験を終えて外出できたアイリ。川辺でアイスを食べながら先生と話す。"},{"f":"l14","p":"P163","n":"夏","t":"第三課目［実習：発掘］","q":"しかも、これ全部見たことのないものばかり！！初めて見るお菓子……！！","d":"ロマンを追い続けるナツが、珍しいお菓子であふれた場所を見つけ、先生と一緒に出かける。"},{"f":"l15","p":"P165","n":"鷲見セリナ","t":"その手のひらの中に","q":"……この気持ちは、すべて先生のおかげです。","d":"先生が体調を崩したと聞いてすぐ駆けつけたセリナ。しかしそれは、セリナをねぎらうための先生の芝居だった。"},{"f":"l16","p":"P166","n":"伊落マリー","t":"祈りをあなたに","q":"つまり、これは私たち二人のための祈り……なのかもしれません。","d":"大聖堂で先生のために祈りを捧げたマリーは、「先生が幸せなら、私も幸せ」と口にする。"},{"f":"l17","p":"P167","n":"角楯カリン","t":"メイドカフェ！","q":"こ、こんなこと……本当にご褒美なんでしょうか……？","d":"メイドカフェでアルバイトをしていたカリン。店長の悩みを解決したお礼に何がほしいか聞かれて、その答えは……？"},{"f":"l18","p":"P168","n":"美甘ネル","t":"輝く夜に","q":"ようこそ先生。ここは私しか知らない特等席、歓迎するよ！","d":"誰にも教えていなかった秘密の場所へ先生を誘う。美しい夜景を見渡せるその場所に、二人だけの秘密がまた一つ増えた。"},{"f":"l19","p":"P177","n":"和泉元エイミ","t":"コーディネートの完成","q":"下着も服のうちだから、人に見られても問題ないでしょ。","d":"新しい服を買うために先生を呼んだエイミ。しかし向かった先は、まさかの下着売り場……！？"},{"f":"l20","p":"P180","n":"才羽ミドリ","t":"これは大切な思い出です、先生","q":"今日のことは、お姉ちゃんには……内緒にしてね？","d":"先生と一緒にゲームセンターへ来て、いつも以上にはしゃぐミドリ。大好きなぬいぐるみを取り出すため、さっそく挑戦を始める。"},{"f":"l21","p":"P185","n":"和楽チセ","t":"明月の夜、一句を詠む","q":"あ……先生、見て。月が、きれいですね。本当に、とても……。","d":"心を打つ俳句を詠むためのヒントを探して、先生と各地を歩いたチセ。何かをつかんだようで……？"},{"f":"l22","p":"P190","n":"狐坂ワカモ","t":"しとやかな再会","q":"わたくしワカモ、してきたことはすべて、こうして愛しいあなたに会うため……！","d":"先生への想いを抑えきれないワカモ。二人の関係を邪魔しそうな（見える）邪魔者を、順番に排除するはずが、まさかの……。"},{"f":"l23","p":"P205","n":"薬子サヤ","t":"サヤのおいしいレストラン","q":"おいしくなーれ、なのです～。","d":"くさやを使った新作ラーメンの強烈な匂いを消すため、薬や調味料を次々と投入していく……！？"},{"f":"l24","p":"P210","n":"火宮チナツ","t":"二人だけの","q":"将来……もしかしたら、こんな日が来るのかもしれませんね……","d":"お礼にと豪華な旅館へ先生を招いたチナツ。貸切の露天風呂に二人で入り、心も体も癒やされた。"}],"gal":{"art":[{"f":"a01","c":"メインビジュアル1｜シロコ","cap":"Vol.1 P7"},{"f":"a02","c":"2019年 年賀イラスト｜ムツキ","cap":"Vol.1 P9 · Illust. 9ml"},{"f":"a03","c":"配信カウントダウンイラスト","cap":"Vol.1 P13"},{"f":"a04","c":"イベント「夢幻島のかくれんぼ」メインビジュアル","cap":"Vol.1 P23"},{"f":"a05","c":"イラスト","cap":"Vol.1 P24"},{"f":"a06","c":"イラスト","cap":"Vol.1 P28"}],"cg":[{"f":"g01","c":"アビドス・廃校対策委員会","cap":"Vol.2 P215"},{"f":"g02","c":"シロコとセリカ","cap":"Vol.2 P230"},{"f":"g03","c":"星空の下で","cap":"Vol.2 P250"},{"f":"g04","c":"画面の向こうの対話","cap":"Vol.2 P275"},{"f":"g05","c":"浮遊する巨大構造体","cap":"Vol.2 P294"},{"f":"g06","c":"夜戦","cap":"Vol.2 P300"},{"f":"g07","c":"海辺の集合写真","cap":"Vol.2 P303"},{"f":"g08","c":"後悔しない明日へ","cap":"Vol.2 P309"}],"design":[{"f":"d01","c":"キャラクターと敵機械の設定","cap":"Vol.1 P241"},{"f":"d02","c":"便利屋68 武装分解","cap":"Vol.1 P250"},{"f":"d03","c":"トリニティ 制服と武器","cap":"Vol.1 P260"},{"f":"d04","c":"キャラクターQ版と小物","cap":"Vol.1 P270"},{"f":"d05","c":"アリウス小隊 制服","cap":"Vol.2 P170"},{"f":"d06","c":"白装束小隊 武装分解","cap":"Vol.2 P185"}],"logo":[{"f":"p01","c":"シャーレ、連邦生徒会、十字神名とカイザー集団","cap":"Vol.1 P280"},{"f":"p02","c":"八つの学園の校章","cap":"Vol.1 P281"},{"f":"p03","c":"各部活のロゴ（1）","cap":"Vol.1 P282"},{"f":"p04","c":"各部活のロゴ（2）","cap":"Vol.1 P283"}]}}};
 var VOICE={"1":{"jp":"v01-jp.mp3","cn":"v01-cn.mp3"},"2":{"jp":"v02-jp.mp3","cn":"v02-cn.mp3"},"3":{"jp":"v03-jp.mp3","cn":"v03-cn.mp3"},"4":{"jp":"v04-jp.mp3","cn":"v04-cn.mp3"},"5":{"jp":"v05-jp.mp3","cn":"v05-cn.mp3"},"6":{"jp":"v06-jp.mp3","cn":"v06-cn.mp3"},"7":{"jp":"v07-jp.mp3","cn":"v07-cn.mp3"},"13":{"jp":"v13-jp.mp3","cn":"v13-cn.mp3"},"15":{"jp":"v15-jp.mp3","cn":"v15-cn.mp3"},"16":{"jp":"v16-jp.mp3","cn":"v16-cn.mp3"},"19":{"jp":"v19-jp.mp3","cn":"v19-cn.mp3"},"23":{"jp":"v23-jp.mp3","cn":"v23-cn.mp3"},"31":{"jp":"v31-jp.mp3","cn":"v31-cn.mp3"},"42":{"jp":"v42-jp.mp3","cn":"v42-cn.mp3"},"43":{"jp":"v43-jp.mp3","cn":"v43-cn.mp3"},"44":{"jp":"v44-jp.mp3","cn":"v44-cn.mp3"},"45":{"jp":"v45-jp.mp3","cn":"v45-cn.mp3"},"48":{"jp":"v48-jp.mp3","cn":"v48-cn.mp3"},"53":{"jp":"v53-jp.mp3","cn":"v53-cn.mp3"}};
-var STRMAP={"收藏":"お気に入り","「一份档案，两种语言。」右上角的中／日开关（或设置面板里的「语言」）可以即时切换全部文案、人物简介与台词，不用刷新页面；语音也会跟着换成对应语言的官方配音。":"「ひとつのファイル、ふたつの言語。」右上の 中／日 スイッチ（設定の「言語」でも可）で、すべての文案・人物紹介・セリフを即時に切り替えできます。再読み込みは不要、ボイスも対応言語の公式音声に切り替わります。","角色语音取自《蔚蓝档案》官方网站 https://bluearchive.jp/ 角色页，共 19 位学生，日配与中配各一条，仅作欣赏；BGM 同样来自官方站点。界面细节参考了同目录下的四卷设定集。":"キャラクターボイスは『ブルーアーカイブ』公式サイトのキャラクターページから 19 名分を収録（日本語・中国語 各 1 本、鑑賞用）。BGM も公式サイト由来です。UI の細部は同梱の設定資料集 全4巻を参考にしました。","基沃托斯档案 · 蔚蓝档案设定集互动版":"キヴォトス・アーカイブ ｜ ブルーアーカイブ設定資料集","基沃托斯档案":"キヴォトス・アーカイブ","总览":"概要","学园":"学園","学生名鉴":"生徒名鑑","纪念大厅":"ロビー","画廊":"ギャラリー","关于":"情報","光环、枪械与校服。这里是学园都市基沃托斯——一个把日常与战斗缝在同一件校服里的地方。本档案以《蔚蓝档案官方设定集》Vol.1–4 为底本（Vol.1/2 中文版、Vol.3/4 全页中文重排版），把散落在 1,237 页画纸上的学生、学园与她们的故事，重新整理成一份可以翻阅、可以收藏的互动卷宗。":"光輪、銃、そして制服。ここは学園都市キヴォトス——日常と戦いを同じ制服に縫い込んだ街だ。本アーカイブは『ブルーアーカイブ オフィシャルアートワークス』日本語版 Vol.1–4 を底本に、紙の上に散らばっていた生徒・学園・物語を、めくれる形の一冊に組み直したもの。","名学生":"名の生徒","所学园":"の学園","页原始设定":"ページの原画","段大厅台词":"件のロビー台詞","翻开学生名鉴":"生徒名鑑をひらく","随机点一名值日生":"日直をランダムに選ぶ","被光环覆盖的":"光輪に覆われた","学园都市":"学園都市","基沃托斯由无数所学校拼成。校服是制服，枪械是日用品，头顶的光环则像学生证一样理所当然地存在着。老师（也就是你）受「夏莱」之托来到这里，处理那些只有大人才能处理、却又常常被学生们自己解决掉的麻烦。":"キヴォトスは、無数の学校が寄せ集まってできた街。制服は日常、銃は日用品、そして頭上の光輪は生徒手帳のように当たり前に存在している。先生（つまりあなた）は「シャーレ」の依頼でここへ来た——大人にしか片づけられない、けれど生徒たち自身がたいてい先に片づけてしまう厄介事のために。","这份档案的原点是四册厚重的画集：角色档案页把每个人的姓名、生日、身高、爱好与一小段人生并置在一起；":"このアーカイブの出発点は、厚い画集四冊。キャラクターページは名前・誕生日・身長・趣味と、ほんの少しの人生を並べて置き、","页则记下了她们在某个瞬间说出口的一句话；再往后，是概念草图、剧情 CG 与整页的校徽。":"のページは、ある瞬間に彼女が口にした一言を書き留めている。その先には設定画、ストーリーCG、そして校章がびっしりと並ぶ。","我们把它们拆开、重排：先按":"それを分解して組み直した。まず","归纳，再按":"でまとめ、","星级":"レアリティ","与关键词检索，最后用一句台词把人从纸面上叫起来。你可以把喜欢的学生收进自己的名册，也可以随时抽一位「今日值日生」。":"とキーワードで引き、最後に一行の台詞で紙の上の彼女を呼び起こす。好きな生徒を手元の名簿に加えることも、その日の「日直」を決めることもできる。","「老师，来这边。要陪我一起坐坐吗？」":"「先生、こっちに来て。一緒に座ってくれますか？」","— 芹香 · 片刻小憩":"— セリカ · ひとときの休憩","收录学生档案":"収録した生徒","学园与分校":"学園と分校","设定集原始页数":"設定資料の総ページ","纪念大厅台词":"ロビーの台詞","砂狼 白子":"砂狼シロコ","阿比多斯高级中学 · 对策委员会":"アビドス高等学校 · 対策委員会","换一位":"交代する","十所学园，":"十の学園、","十种秩序":"十の秩序","有的学园在沙漠里等死，有的把自由当成校规，有的用茶会与祈祷维持体面。点选任意一所，名鉴会自动筛出属于它的学生。":"砂漠で終わりを待つ学園、自由を校則にした学園、お茶会と祈りで体面を保つ学園。どれか一つを選ぶと、名鑑がその学園の生徒だけに絞り込まれる。","学生名鉴 ·":"生徒名鑑 ·","65 份档案":"65 件のファイル","卡片取自设定集原页：姓名、所属、星级与一句自我介绍。点开即是完整档案页——连她们的 Q 版立绘与武器分解图一起。":"カードは設定集の原ページから。名前、所属、レアリティ、そして自己紹介の一言。開けば完全なファイルページ——Q版の立ち姿や武器の分解図まで、いちどに見られる。","全部":"すべて","只看收藏":"お気に入りのみ","档案顺序":"ファイル順","身高":"身長","生日":"誕生日","纪念大厅 ·":"メモリアルロビー ·","她们说过的话":"彼女たちの言葉","这是游戏里最安静的一间屋子：学生站在背景前，等你走过去。设定集把那一刻的标题、台词与旁白一起留了下来。台词与旁白直接留在卡片下方，点击看大图。":"ゲームの中でいちばん静かな部屋。生徒が背景の前に立って、あなたが歩いてくるのを待っている。設定集はその瞬間のタイトル・台詞・説明をそのまま残した。台詞と説明はカードの下に、クリックで拡大。（原画・台詞とも日本語版より）","画廊 ·":"ギャラリー ·","纸面上的基沃托斯":"紙の上のキヴォトス","主视觉、剧情 CG、设定草图与校徽墙，按类别切换。":"メインビジュアル、ストーリーCG、設定画、校章の壁。カテゴリを切り替えてどうぞ。","主视觉、剧情 CG、角色档案、立绘特写、官方介绍海报、大厅美术、分镜原画、设定草图与校徽，按类别切换；可搜索、随机抽取，点击看大图。":"メインビジュアル、ストーリーCG、キャラクター、立ち絵、公式ポスター、ロビーアート、絵コンテ／原画、設定画、校章。カテゴリを切り替え、検索やランダム表示もどうぞ。クリックで拡大。","主视觉 / 插画":"メインビジュアル","剧情 CG":"ストーリーCG","角色档案":"キャラクター","立绘特写":"立ち絵","官方海报":"公式ポスター","大厅美术":"ロビーアート","分镜 / 原画":"絵コンテ／原画","设定草图":"設定画","校徽标志":"校章","校徽与组织标志":"校章・組織ロゴ","搜索角色、标题或学校…":"キャラクター・タイトル・学園を検索…","随机一张 ⟲":"ランダム表示 ⟲","关于这份档案 ·":"このサイトについて ·","读法":"読み方","素材来源":"素材について","全部图像与人物资料取自本地收藏的《蔚蓝档案官方设定集》中文版 Vol.1 与 Vol.2（共 615 页扫描图），并参考同目录下的日文版第二卷。人名、生日、身高、爱好与简介均照录原书档案页；学园概述与导语为编者按原书内容整理的导读文字。":"すべての画像と人物資料は、ローカルに保存された『ブルーアーカイブ オフィシャルアートワークス』日本語版 Vol.1–4（全1,237ページ）を参照して構成しています。言語を切り替えると中国語版（Vol.1・2 は中文スキャン、Vol.3・4 は全ページ中国語再構成版）に切り替わります。氏名・誕生日・身長・趣味・プロフィールは原本のキャラクターページに準拠し、学園概説と導入文は編者がまとめたものです。","阅读方式":"読み方","名鉴支持按学园、星级、关键词筛选与排序；收藏保存在本机浏览器（localStorage），换设备不会同步。弹窗内可用 ← / → 键翻页，Esc 关闭。所有图片均为本地文件，断网也能看。":"名鑑は学園・レアリティ・キーワードで絞り込みと並べ替えができます。お気に入りはブラウザ（localStorage）に保存され、端末をまたぐと同期しません。詳細は ← / → で前後へ、Esc で閉じます。画像はすべてローカルファイルなので、オフラインでも閲覧できます。","右上角的「BGM」播放的是《蔚蓝档案》官网首页的主题配乐（音源取自官方站点 bluearchive-cn.com，版权归 NEXON Games／悠星所有，仅供个人欣赏），断网也能播放。":"右上の「BGM」で流れるのは、『ブルーアーカイブ』公式サイト（bluearchive-cn.com）のトップページ楽曲です。音源は公式サイトの配信ファイルをそのまま同梱しており（権利は NEXON Games / Yostar に帰属）、個人で楽しむ範囲での利用です。オフラインでも再生できます。","BLUE ARCHIVE © NEXON Games / YOSTAR · 本页为非商业性整理":"BLUE ARCHIVE © NEXON Games / YOSTAR · 本ページは非営利のまとめです","基于官方设定集 Vol.1–4 重排 · 仅作学习与收藏":"公式設定資料集 Vol.1–4 をもとに再構成 · 学習・収蔵用","设置":"設定","语言":"言語","界面动效":"モーション","开启":"オン","关闭":"オフ","清空名册收藏":"お気に入りをクリア","语言 / 言語":"言語 / Language","设置会记住在本机浏览器里。图片、语音与 BGM 全部是本地文件，断网也能浏览与收听。":"設定はこの端末のブラウザに保存されます。画像・ボイス・BGM はすべてローカルファイルなので、オフラインでも再生できます。","延伸资料":"参考リンク","萌娘百科":"萌娘百科（中国語）","bilibili wiki":"bilibili wiki（中国語）","官方网站":"公式サイト","术语、人物关系与梗的整理，查名词最好用。":"用語・人物関係・ネットミームの整理。固有名詞を調べるのに向く。","角色、活动与关卡资料的玩家维护站，数值与时间线齐全。":"キャラクター・イベント・ステージ資料をプレイヤーが維持。数値と時系列が揃う。","本页的 BGM 与 19 位角色语音都取自这里。":"本ページの BGM と19名分のボイスはここから。","民间站点由玩家整理，若与原书有出入，以设定集为准。":"二次資料はプレイヤーによる整理です。原書と食い違う場合は設定資料集を優先してください。"};
+var STRMAP={"收藏":"お気に入り","「一份档案，两种语言。」右上角的中／日开关（或设置面板里的「语言」）可以即时切换全部文案、人物简介与台词，不用刷新页面；语音也会跟着换成对应语言的官方配音。":"「ひとつのファイル、ふたつの言語。」右上の 中／日 スイッチ（設定の「言語」でも可）で、すべての文案・人物紹介・セリフを即時に切り替えできます。再読み込みは不要、ボイスも対応言語の公式音声に切り替わります。","角色语音取自《蔚蓝档案》官方网站 https://bluearchive.jp/ 角色页，共 19 位学生，日配与中配各一条，仅作欣赏；BGM 同样来自官方站点。界面细节参考了同目录下的四卷设定集。":"キャラクターボイスは『ブルーアーカイブ』公式サイトのキャラクターページから 19 名分を収録（日本語・中国語 各 1 本、鑑賞用）。BGM も公式サイト由来です。UI の細部は同梱の設定資料集 全4巻を参考にしました。","基沃托斯档案 · 蔚蓝档案设定集互动版":"キヴォトス・アーカイブ ｜ ブルーアーカイブ設定資料集","基沃托斯档案":"キヴォトス・アーカイブ","总览":"概要","学园":"学園","学生名鉴":"生徒名鑑","纪念大厅":"ロビー","画廊":"ギャラリー","关于":"情報","光环、枪械与校服。这里是学园都市基沃托斯——一个把日常与战斗缝在同一件校服里的地方。本档案以《蔚蓝档案官方设定集》Vol.1–4 为底本（Vol.1/2 中文版、Vol.3/4 全页中文重排版），把散落在 1,237 页画纸上的学生、学园与她们的故事，重新整理成一份可以翻阅、可以收藏的互动卷宗。":"光輪、銃、そして制服。ここは学園都市キヴォトス——日常と戦いを同じ制服に縫い込んだ街だ。本アーカイブは『ブルーアーカイブ オフィシャルアートワークス』日本語版 Vol.1–4 を底本に、紙の上に散らばっていた生徒・学園・物語を、めくれる形の一冊に組み直したもの。","名学生":"名の生徒","所学园":"の学園","页原始设定":"ページの原画","段大厅台词":"件のロビー台詞","翻开学生名鉴":"生徒名鑑をひらく","随机点一名值日生":"日直をランダムに選ぶ","被光环覆盖的":"光輪に覆われた","学园都市":"学園都市","基沃托斯由无数所学校拼成。校服是制服，枪械是日用品，头顶的光环则像学生证一样理所当然地存在着。老师（也就是你）受「夏莱」之托来到这里，处理那些只有大人才能处理、却又常常被学生们自己解决掉的麻烦。":"キヴォトスは、無数の学校が寄せ集まってできた街。制服は日常、銃は日用品、そして頭上の光輪は生徒手帳のように当たり前に存在している。先生（つまりあなた）は「シャーレ」の依頼でここへ来た——大人にしか片づけられない、けれど生徒たち自身がたいてい先に片づけてしまう厄介事のために。","这份档案的原点是四册厚重的画集：角色档案页把每个人的姓名、生日、身高、爱好与一小段人生并置在一起；":"このアーカイブの出発点は、厚い画集四冊。キャラクターページは名前・誕生日・身長・趣味と、ほんの少しの人生を並べて置き、","页则记下了她们在某个瞬间说出口的一句话；再往后，是概念草图、剧情 CG 与整页的校徽。":"のページは、ある瞬間に彼女が口にした一言を書き留めている。その先には設定画、ストーリーCG、そして校章がびっしりと並ぶ。","我们把它们拆开、重排：先按":"それを分解して組み直した。まず","归纳，再按":"でまとめ、","星级":"レアリティ","与关键词检索，最后用一句台词把人从纸面上叫起来。你可以把喜欢的学生收进自己的名册，也可以随时抽一位「今日值日生」。":"とキーワードで引き、最後に一行の台詞で紙の上の彼女を呼び起こす。好きな生徒を手元の名簿に加えることも、その日の「日直」を決めることもできる。","「老师，来这边。要陪我一起坐坐吗？」":"「先生、こっちに来て。一緒に座ってくれますか？」","— 芹香 · 片刻小憩":"— セリカ · ひとときの休憩","收录学生档案":"収録した生徒","学园与分校":"学園と分校","设定集原始页数":"設定資料の総ページ","纪念大厅台词":"ロビーの台詞","砂狼 白子":"砂狼シロコ","阿比多斯高级中学 · 对策委员会":"アビドス高等学校 · 対策委員会","换一位":"交代する","十所学园，":"十の学園、","十种秩序":"十の秩序","有的学园在沙漠里等死，有的把自由当成校规，有的用茶会与祈祷维持体面。点选任意一所，名鉴会自动筛出属于它的学生。":"砂漠で終わりを待つ学園、自由を校則にした学園、お茶会と祈りで体面を保つ学園。どれか一つを選ぶと、名鑑がその学園の生徒だけに絞り込まれる。","学生名鉴 ·":"生徒名鑑 ·","65 份档案":"65 件のファイル","卡片取自设定集原页：姓名、所属、星级与一句自我介绍。点开即是完整档案页——连她们的 Q 版立绘与武器分解图一起。":"カードは設定集の原ページから。名前、所属、レアリティ、そして自己紹介の一言。開けば完全なファイルページ——Q版の立ち姿や武器の分解図まで、いちどに見られる。","全部":"すべて","只看收藏":"お気に入りのみ","档案顺序":"ファイル順","身高":"身長","生日":"誕生日","纪念大厅 ·":"メモリアルロビー ·","她们说过的话":"彼女たちの言葉","这是游戏里最安静的一间屋子：学生站在背景前，等你走过去。设定集把那一刻的标题、台词与旁白一起留了下来。台词与旁白直接留在卡片下方，点击看大图。":"ゲームの中でいちばん静かな部屋。生徒が背景の前に立って、あなたが歩いてくるのを待っている。設定集はその瞬間のタイトル・台詞・説明をそのまま残した。台詞と説明はカードの下に、クリックで拡大。（原画・台詞とも日本語版より）","画廊 ·":"ギャラリー ·","纸面上的基沃托斯":"紙の上のキヴォトス","主视觉、剧情 CG、设定草图与校徽墙，按类别切换。":"メインビジュアル、ストーリーCG、設定画、校章の壁。カテゴリを切り替えてどうぞ。","主视觉、剧情 CG、角色档案、立绘特写、官方介绍海报、大厅美术、分镜原画、设定草图与校徽，按类别切换；可搜索、随机抽取，点击看大图。":"メインビジュアル、ストーリーCG、キャラクター、立ち絵、公式ポスター、ロビーアート、絵コンテ／原画、設定画、校章。カテゴリを切り替え、検索やランダム表示もどうぞ。クリックで拡大。","主视觉 / 插画":"メインビジュアル","剧情 CG":"ストーリーCG","角色档案":"キャラクター","立绘特写":"立ち絵","官方海报":"公式ポスター","大厅美术":"ロビーアート","分镜 / 原画":"絵コンテ／原画","设定草图":"設定画","校徽标志":"校章","校徽与组织标志":"校章・組織ロゴ","搜索角色、标题或学校…":"キャラクター・タイトル・学園を検索…","随机一张 ⟲":"ランダム表示 ⟲","关于这份档案 ·":"このサイトについて ·","读法":"読み方","素材来源":"素材について","全部图像与人物资料取自本地收藏的《蔚蓝档案官方设定集》中文版 Vol.1 与 Vol.2（共 615 页扫描图），并参考同目录下的日文版第二卷。人名、生日、身高、爱好与简介均照录原书档案页；学园概述与导语为编者按原书内容整理的导读文字。":"すべての画像と人物資料は、ローカルに保存された『ブルーアーカイブ オフィシャルアートワークス』日本語版 Vol.1–4（全1,237ページ）を参照して構成しています。言語を切り替えると中国語版（Vol.1・2 は中国語スキャン、Vol.3・4 は全ページ中国語再構成版）に切り替わります。氏名・誕生日・身長・趣味・プロフィールは原本のキャラクターページに準拠し、学園概説と導入文は編者がまとめたものです。","阅读方式":"読み方","名鉴支持按学园、星级、关键词筛选与排序；收藏保存在本机浏览器（localStorage），换设备不会同步。弹窗内可用 ← / → 键翻页，Esc 关闭。所有图片均为本地文件，断网也能看。":"名鑑は学園・レアリティ・キーワードで絞り込みと並べ替えができます。お気に入りはブラウザ（localStorage）に保存され、端末をまたぐと同期しません。詳細は ← / → で前後へ、Esc で閉じます。画像はすべてローカルファイルなので、オフラインでも閲覧できます。","右上角的「BGM」播放的是《蔚蓝档案》官网首页的主题配乐（音源取自官方站点 bluearchive-cn.com，版权归 NEXON Games／悠星所有，仅供个人欣赏），断网也能播放。":"右上の「BGM」で流れるのは、『ブルーアーカイブ』公式サイト（bluearchive-cn.com）のトップページ楽曲です。音源は公式サイトの配信ファイルをそのまま同梱しており（権利は NEXON Games / Yostar に帰属）、個人で楽しむ範囲での利用です。オフラインでも再生できます。","BLUE ARCHIVE © NEXON Games / YOSTAR · 本页为非商业性整理":"BLUE ARCHIVE © NEXON Games / YOSTAR · 本ページは非営利のまとめです","基于官方设定集 Vol.1–4 重排 · 仅作学习与收藏":"公式設定資料集 Vol.1–4 をもとに再構成 · 学習・収蔵用","设置":"設定","语言":"言語","外观":"外観","明亮":"ライト","夜间":"ダーク","界面动效":"モーション","开启":"オン","关闭":"オフ","清空名册收藏":"お気に入りをクリア","语言 / 言語":"言語 / Language","设置会记住在本机浏览器里。图片、语音与 BGM 全部是本地文件，断网也能浏览与收听。":"設定はこの端末のブラウザに保存されます。画像・ボイス・BGM はすべてローカルファイルなので、オフラインでも再生できます。","延伸资料":"参考リンク","萌娘百科":"萌娘百科（中国語）","bilibili wiki":"bilibili wiki（中国語）","官方网站":"公式サイト","术语、人物关系与梗的整理，查名词最好用。":"用語・人物関係・ネットミームの整理。固有名詞を調べるのに向く。","角色、活动与关卡资料的玩家维护站，数值与时间线齐全。":"キャラクター・イベント・ステージ資料をプレイヤーが維持。数値と時系列が揃う。","本页的 BGM 与 19 位角色语音都取自这里。":"本ページの BGM と19名分のボイスはここから。","民间站点由玩家整理，若与原书有出入，以设定集为准。":"二次資料はプレイヤーによる整理です。原書と食い違う場合は設定資料集を優先してください。"};
 
 /* ================= 界面文案 ================= */
 var UI={
@@ -1791,7 +1796,7 @@ function hexA(h,a){var r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b
 function mixDark(h,f){var r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);return "rgb("+Math.round(r*f)+","+Math.round(g*f)+","+Math.round(b*f)+")";}
 function pad2(n){return (n<10?"0":"")+n;}
 var JPPG={1:[1,34],2:[1,35],3:[1,36],4:[1,37],5:[1,38],6:[1,39],7:[1,40],8:[1,41],9:[1,42],10:[1,43],11:[1,44],12:[1,45],13:[1,46],14:[1,48],15:[1,49],16:[1,50],17:[1,51],18:[1,52],19:[1,54],20:[1,56],21:[1,57],22:[1,58],23:[1,59],24:[1,60],25:[1,61],26:[1,62],27:[1,64],28:[1,65],29:[1,67],30:[1,68],31:[1,69],32:[1,70],33:[1,72],34:[1,73],35:[1,74],36:[1,75],37:[1,76],38:[1,77],39:[1,79],40:[1,80],41:[1,81],42:[1,82],43:[1,83],44:[1,84],45:[1,85],46:[1,86],47:[1,88],48:[1,89],49:[1,90],50:[1,91],51:[1,92],52:[1,93],53:[1,94],54:[1,95],55:[1,96],56:[1,97],57:[1,98],58:[1,100],59:[2,17],60:[2,19],61:[2,21],62:[2,27],63:[2,29],64:[2,37],65:[2,41]};
-var IMGV="20261206d";
+var IMGV="20261209a";
 function bust(u){if(!u)return u;return u+(u.indexOf("?")<0?"?":"&")+"v="+IMGV;}
 var LENS=window.LENS=(function(){
   var el=null;
@@ -1994,10 +1999,10 @@ function renderBgmPanel(){
     return (t.name+" "+t.au+" "+t.cat+" "+(t.dn||"")+" "+(t.dj||"")).toLowerCase().indexOf(q)>=0;
   });
   if(bgmCount)bgmCount.textContent=arr.length+" / "+all.length;
-  bgmListEl.innerHTML=arr.length?arr.map(function(t){
+  bgmListEl.innerHTML=arr.length?arr.map(function(t,bi){
     var on=t.key===String(bgmCur), playing=on&&bgmOn;
     var no=(t.key==="site")?"00":bgmSegNo(parseInt(t.key,10));
-    var cover=t.cover?'<img class="bgm-thumb" src="'+t.cover+'" loading="eager" decoding="async" alt="">':'<span class="bgm-thumb">SITE</span>';
+    var cover=t.cover?'<img class="bgm-thumb" src="'+t.cover+'" loading="'+(bi<24?"eager":"lazy")+'" decoding="async" alt="">':'<span class="bgm-thumb">SITE</span>';
     return '<button type="button" class="bgm-row'+(on?" on":"")+(playing?" playing":"")+'" data-bgm="'+t.key+'" aria-current="'+(on?"true":"false")+'">'+
       '<span class="bgm-no">'+no+"</span>"+cover+
       '<span class="bgm-meta"><b>'+bgmEsc(t.name)+"</b><i>"+bgmEsc(t.au)+" · "+bgmEsc(t.cat)+(t.du?(" · "+bgmDur(t.du)):"")+(t.ly?(" · "+(lang==="jp"?"歌詞":"歌词")):"")+"</i></span>"+
@@ -2402,8 +2407,16 @@ if(mImg&&mImg.parentNode){
 
 /* ================= 灯箱 ================= */
 var light=$("#light"),lImg=$("#lImg"),lCap=$("#lCap"),lIdx=$("#lIdx");
-var lightItems=[],lightIdx=0;
+var lightItems=[],lightIdx=0,lDir=0;
 var lZoom=1,lPanX=0,lPanY=0,lDrag=null;
+var L_BLANK="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+var lPreN={k:"",im:null},lPreP={k:"",im:null};
+function lPreload(slot,item){
+  if(!item||!item.src){if(slot.im){slot.im.src="";slot.im=null;}slot.k="";return;}
+  var key=bust(item.src);
+  if(!slot.im){slot.im=new Image();slot.im.decoding="async";}
+  if(slot.k!==key){slot.k=key;slot.im.src=key;}
+}
 function lApplyZoom(){
   if(!lImg)return;
   lImg.style.transform="translate3d("+lPanX+"px,"+lPanY+"px,0) scale("+lZoom+")";
@@ -2420,7 +2433,11 @@ function renderLight(){
   var it=lightItems[lightIdx]; if(!it)return;
   lImg.classList.remove("ready");
   lResetZoom();
-  lImg.src=bust(it.src); lImg.alt=it.alt||"";
+  var lurl=bust(it.src),lsame=lImg.getAttribute("src")===lurl;
+  lImg.onload=function(){lImg.classList.add("ready");};
+  lImg.onerror=function(){lImg.classList.add("ready");};
+  lImg.src=lurl; lImg.alt=it.alt||"";
+  if(lsame&&lImg.complete)requestAnimationFrame(function(){lImg.classList.add("ready");});
   lImg.classList.toggle("is-emblem", (it.src||"").indexOf("assets/emblems/")===0);
   bindFade(light);
   lCap.textContent=it.cap||it.c||"";
@@ -2482,27 +2499,30 @@ function renderLight(){
   if(lf){var fv=galIsFav(it.src);lf.textContent=fv?"♥":"♡";lf.classList.toggle("on",fv);}
   var multi=lightItems.length>1;
   if(multi){
-    var nx=new Image(),pv=new Image();
-    nx.src=bust(lightItems[(lightIdx+1)%lightItems.length].src);
-    pv.src=bust(lightItems[(lightIdx-1+lightItems.length)%lightItems.length].src);
-  }
+    if(lDir<0){lPreload(lPreP,lightItems[(lightIdx-1+lightItems.length)%lightItems.length]);lPreload(lPreN,null);}
+    else{lPreload(lPreN,lightItems[(lightIdx+1)%lightItems.length]);lPreload(lPreP,null);}
+  }else{lPreload(lPreN,null);lPreload(lPreP,null);}
   $("#lPrev").style.display=multi?"grid":"none";
   $("#lNext").style.display=multi?"grid":"none";
 }
 function openLight(items,idx){
-  lightItems=items;lightIdx=idx||0;
+  lightItems=items;lightIdx=idx||0;lDir=0;
   renderLight();
   light.classList.add("on");
   document.body.style.overflow="hidden";
 }
 function stepLight(d){
   if(lightItems.length<2)return;
+  lDir=d;
   lightIdx=(lightIdx+d+lightItems.length)%lightItems.length;
   renderLight();
 }
 function closeLight(){
   light.classList.remove("on");
   var li=$("#lInfo");if(li){li.hidden=true;}
+  lPreload(lPreN,null);lPreload(lPreP,null);
+  if(lImg){lImg.onload=null;lImg.onerror=null;lImg.src=L_BLANK;lImg.classList.remove("ready");}
+  lDrag=null;lZoom=1;lPanX=0;lPanY=0;lApplyZoom();
   if(!modal.classList.contains("on"))document.body.style.overflow="";
 }
 if($("#lClose"))$("#lClose").addEventListener("click",closeLight);
@@ -2927,11 +2947,12 @@ function animateStats(){
   });
 }
 
-var navBar=$("#navBar"),navLinks=$("#navLinks"),
+var navBar=$("#navBar"),navLinks=$("#navLinks"),navEl=$(".nav"),
     secs=["ov","schools","roster","lobby","gallery","library","addenda","about"],toTop=$("#toTop");
 function onScroll(){
   var y=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
   if(navBar)navBar.style.width=(h>0?Math.min(y/h*100,100):0)+"%";
+  if(navEl)navEl.classList.toggle("scrolled",y>70);
   var cur="";
   secs.forEach(function(id){
     var el=document.getElementById(id);
@@ -3032,7 +3053,10 @@ function setLang(next,silent){
   setDuty(state.duty||1);
   if(searchIn)searchIn.setAttribute("placeholder",T("searchPh"));
   if(document.getElementById("galQ"))document.getElementById("galQ").placeholder=(lang==="jp")?"キャラクター・タイトル・学園を検索…":"搜索角色、标题或学校…";
-  if(modal.classList.contains("on")&&curSheet)openSheet(curSheet);
+  if(modal.classList.contains("on")){
+    if(curSheet)openSheet(curSheet);
+    else if(adCur)openAdSheet(adCur);
+  }
   syncAbCovers(); if(typeof renderAbRail==="function")renderAbRail(); if(typeof abRender==="function"&&typeof abReader!=="undefined"&&abReader)abRender(); if(typeof abPagesGrid!=="undefined"&&abPagesGrid){if(!abPagesGrid.hidden&&typeof abRenderPages==="function")abRenderPages();else abPagesGrid.innerHTML="";} if(typeof setBgmUI==="function")setBgmUI();
   if(bgmPanel&&!bgmPanel.hidden&&typeof renderBgmPanel==="function")renderBgmPanel();
   if(!silent)toast(next==="jp"?"日本語に切り替えました":"已切换为中文");
@@ -3582,7 +3606,7 @@ function libPaneMusic(){
   var t=(libIdx>=0)?LIB_TRACKS[libIdx]:null;
   var title=t?((lang==="jp"&&t.tj)?t.tj:t.ti):LT("none");
   var sub=t?(bgmAuName(t.au)+" · "+bgmCatName(t.cat)):"";
-  var cover=t?libCover(libIdx):"assets/bgm/cover/c01.png";
+  var cover=t?libCover(libIdx):"assets/bgm/cover/c01.webp";
   var rows=LIB_TRACKS.map(function(x,i){
     var on=(i===libIdx)?" on":"";
     var desc=(lang==="jp")?x.dj:x.dn;
@@ -3644,7 +3668,7 @@ function syncPlayer(){
   var t=(libIdx>=0)?LIB_TRACKS[libIdx]:null;
   if(tEl)tEl.textContent=t?((lang==="jp"&&t.tj)?t.tj:t.ti):LT("none");
   if(sEl)sEl.textContent=t?(bgmAuName(t.au)+" · "+bgmCatName(t.cat)):"";
-  if(cEl)cEl.src=t?libCover(libIdx):"assets/bgm/cover/c01.png";
+  if(cEl)cEl.src=t?libCover(libIdx):"assets/bgm/cover/c01.webp";
   if(fEl){
     var p=(libAu.duration>0)?(libAu.currentTime/libAu.duration*100):0;
     fEl.style.width=p.toFixed(2)+"%";
@@ -3750,6 +3774,7 @@ var AD_AB={"鬼怒川カスミ": [3, 18], "羽沼マコト": [3, 19], "丹花イ
 
 var AD_COVER={}; Object.keys(AD_AB).forEach(function(k){AD_COVER[k]=AD_AB[k];});
 var AD_OUTSIDE=AD_STU.filter(function(x){return !AD_COVER[x.jp];});
+var AD_INTRO_JP={"181":"トリニティ総合学園の自警団員。<br><br>トリニティの生徒が他校に襲われる事件が頻発するため、よく街を巡回している。<br>強い正義感から冷たく真面目な人物と誤解されがちだが、実は可愛いものをとても好む普通の少女でもある。","103":"ゲヘナ学園の美食研究会に所属する、こだわり派の大食い。<br><br>他の風変わりな研究会メンバーと違い、比較的普通の美食家だが、美食を前にすると理性を失うこともある。","185":"ミレニアムサイエンススクール所属、エンジニア部の部長。<br>名前に違わず、さまざまなロボットを発明し続けている。<br>特に相棒のロボット「レイちゃん」は、PMCの数百台の戦闘用自律ロボットに匹敵する戦闘能力を持つという。","24":"ミレニアムサイエンススクール所属、秘密組織「C&amp;C」の工作員。<br><br>コードネームは「Zero Three」。専ら「掃除」を担当するメンバー。<br>優しい印象を武器に敵陣へ潜入し、爆薬で敵陣を一掃するため、「掃除の専門家」の異名で知られている。","3":"トリニティ総合学園所属、補習授業部の「氷の魔女」。<br><br>元の学校を中退し、ある事情からトリニティに編入して学業をやり直している。<br>寂しがり屋だが、他人に迷惑をかけるのを恐れて自ら距離を取るため、補習授業部の仲間から心配されている。<br><br>&gt;「すべては無駄、命に意味はない。<br>それでも、私は信じたい……あなたの言葉を」","100":"ヴァルキューレ警察学校所属、生活安全局の熱血系生徒。<br><br>学園都市の治安を守る警察に憧れて入学したが、銃の扱いに致命的な弱点があり、生活安全局に配属された。<br><br>それでも、犯人を華麗に制圧する警察官になる夢を諦めず、日々努力している。","18":"ゲヘナ学園所属、救急医学部の部長。<br><br>ゲヘナで毎日のように起きる事故で負傷者を運び、表情は平然として不満を一切見せない。<br>多くの傷病者を救ってきたが、負傷者を「死体」と呼ぶ習慣と荒っぽい処置から、一部の生徒には敬遠されている。<br><br>&gt;「死体……いえ、負傷者はどこですか？」","45":"レッドウィール連邦学園の治安を担う保安委員会の委員長。<br><br>校則違反の生徒を見つけたら、ためらわず残酷な懲罰を下す、血も涙もない冷酷な人物と噂されるが、実は考えが浅く、チェリノ会長の命令を実行するだけのおバカ。<br>突撃という言葉が好きで、レッドウィール内で問題が起きると真っ先に飛び出すが、生まれながらの方向音痴でよく迷子になる。<br><br>&gt;「私は、逃げも隠れもしない！」","214":"百鬼夜行連合学園所属、なぜか常に自信満々な忍術研究部の部長。<br><br>映画・アニメ・グッズを愛する忍者オタクで、「忍術研究部」を立ち上げ、「少女忍法帖ミチルちゃん」チャンネルを開設して多くの動画を投稿。キヴォトス全体に忍者の良さを伝えるため、今日も部員と一緒に駆け回っている。","32":"百鬼夜行連合学園所属、忍術研究部の部員。<br><br>幼い頃から人より早く成長し、その体つきをからかわれることが多かったため、今は内向的で消極的な性格。<br>臆病で人と話すのが苦手だが、一度決心すればどんな状況にも飛び込んでいく。<br>忍者についてはまだ詳しくないが、尊敬するミチルやイズナと一緒に忍術研究部の活動を楽しんでいる。<br><br>&gt;「大きく育った私だけど……<br>先生の役に立てるように、全力で頑張る……！」","34":"アリウス分校所属、臆病で憂鬱な性格のアリウス小隊員。<br><br>自己評価が低く、ほとんどの時間を悲観的に過ごし、自虐的な発言も多い。重い荷物を背負って皆の後ろを歩く姿をよく見かける。<br><br>&gt;「き、今日はラッキー。えへへ……」","33":"アリウス分校所属、口数が少なく冷淡に見えるアリウス小隊員。<br><br>他人にも自分にもほとんど興味がなく、自暴自棄な行動を取ることもある。<br>手首と首に厚い包帯を巻き、何かを隠すようだ。<br><br>&gt;「この空虚に、答えはない。<br>それでも……」","35":"アリウス分校所属、いつもガスマスクを着けて表情が見えず、少し神秘的なアリウス小隊員。<br><br>顔を隠すつもりはないが、食事と睡眠以外はほとんどガスマスクを着けている。<br>アリウス小隊の隊長サオリから「姫」と呼ばれるが、本人は私事を語らず謎が多い。<br><br>&gt;「ここにも、たくさんの花が咲けばいいのに」","28":"ミレニアムサイエンススクール所属、生徒会「セミナー」の書記。<br><br>主な仕事はセミナーの決定事項と会議内容の記録。製品の特許代理人業務も担当し、ミレニアムの生徒が開発した製品の鑑定と登録を手伝う。記憶力は非常に優れ、一度聞けば内容を完璧に暗記できる。<br><br>&gt;「私と一緒に、<br>合理と理性の世界へ行きませんか？」","62":"ミレニアムサイエンススクール所属、ハッカー集団「真理部」の元部長で、現在は特異現象捜査部の部長。<br><br>自称・超天才清楚系病弱美少女で、ミレニアム史上三人しか得ていない「全知」の学位を取得……その言葉が真実か、学位が実在するかは、いまだ神秘のベールに包まれている。ヒマリ曰く、神秘的な少女ほど美しい……かもしれない。だが彼女が第一級の天才ハッカーであることは確かで、神秘的なものを非常に好む、風変わりな趣味の少女でもある。<br><br>&gt;「ふふ、ミレニアムの超天才清楚系病弱美少女ハッカーの出番ですか？」","129":"トリニティ総合学園所属、救護騎士団の団長。<br><br>意志が強く正直だが、過激な一面も持つ白衣の戦士。<br>トリニティ全体に「ミネが破壊し、騎士団が治療する」という救護騎士団の噂が流れているらしい。<br>それでも装備を整えたり、知己を招いて茶会を開いたりして心を癒す一面もある。<br>また紅茶の造詣も深く、委員会のハナエに匹敵する。<br><br>&gt;「救護騎士団団長、蒼森ミネです。<br>救護が必要なのはどなたですか？」","1":"トリニティ総合学園所属、トリニティを構成する生徒組織の一つ「パテル」の元リーダー。<br><br>元茶会の一人で、同じくリーダーだったナギサとは幼馴染。しかし政治上の対立から、公私をしっかり分ける。いつも楽しそうに笑い、無邪気な一面を見せるが、心の内には他人に語れない悩みを抱えているようだ。<br><br>&gt;「うん、待たせたね！<br>これからは全部私に任せて☆」","229":"ゲヘナ学園所属、温泉開発部の中心人物で、開発現場の工事班長。<br><br>すべての問題は「解体」で解決できると心から信じている。<br>豪快で率直な性格と、抜群の解体能力で温泉開発部員の信頼を集めている。<br><br>&gt;「障害物？ 任せて！ 全部ぶっ壊してあげる～！」","144":"ヴァルキューレ警察学校所属、公安局長を務める生徒。<br>確かな犯罪を前に、彼女の辞書に「諦める」という言葉はない。その執念は人々に浸透している。<br>真実を突き止めるため「狂犬」の異名を付けられ、広く知られるようになった。<br>冷硬な気質と異名から激情型と誤解されがちだが、実際は非常に冷静で理性的。<br><br>&gt;「誠心誠意、市民のために。」","365":"ハイランダー鉄道学園所属、CCC（中央管制センター）の幹部。<br><br>列車の運転に卓越した才能を持ち、双子の妹ノゾミと共に幹部に選ばれた。しかし書類と管理業務は大の苦手。その時の欲望に忠実で、他人の目を気にしない特殊な性格のため、しばしば事件を引き起こす。<br><br>&gt;「ヒカリ選手、到——着——」","366":"ハイランダー鉄道学園所属、CCC（中央管制センター）の幹部。<br>性格は明るく活発で、細かいことは気にしない。そのため双子の姉ヒカリとよくトラブルを起こす。面白いことには夢中になるが、列車の運行については真面目に責任を果たす。<br><br>&gt;「ぷはは！ 待たせたね！」","525":"ハイランダー鉄道学園所属、貨物輸送管理部のエンジニア。<br>性格は恥ずかしがりで臆病だが、自然と毒舌を吐く一面もある。声が小さいため、毒舌かどうかの判別が難しい。雑務を押し付けられることが多く、理不尽なことが多すぎると世界に強い不満を抱いている。<br><br>&gt;「こ、こつで叩けば直ると思う……ダメ？ ……そう、ですか……」","126":"百鬼夜行連合学園所属、陰陽部の部長。<br><br>生徒会長として陰陽部以外にも知られているが、連合学園の構造ゆえ複雑な状況に巻き込まれている。そのため「サボり部長」と呼ばれる……そんな口実を探しているが、働きたくない性格も天性。いつも興味本位で問題を起こすように見えるが、その下の考えは他人に明かさないらしい。<br><br>&gt;「にゃは、やっぱりやらなきゃね～ はいはい、働きますよ～」","548":"狂猟芸術学院・神秘学研究会のメンバー。芸術に宿る神秘を探求している。<br>神秘学研究会で唯一の三年生だが、会長ではなく、あくまで擁護者として他のメンバーを支えている。見た目が怪しく、行動も奇妙なため、彼女こそ神秘そのものだと言う者もいる……。<br><br>&gt;「前からずっと見てたよ……前世から。」","549":"狂猟芸術学院所属、芸術に秘められた神秘を探究する神秘学研究会の会長。<br>大きな帽子をかぶり、すべてを魔法に例えるのが好き。神秘学によって自分の成績と絵の能力が上がると固く信じている。<br>&gt;「うふふ、私の魔法が必要？」","560":"狂猟芸術学院所属、非公認サークル「特殊取引部」の営業兼技術担当。<br><br>依頼の受け取りや依頼人との直接交渉を担い、特殊取引部の窓口として重要な役割を果たしている。常に自信満々な様子だが……予想外の状況に直面すると打撃を受け、弱くなることも。<br><br>&gt;「何か役に立つものはある？」","554":"狂猟芸術学院の非公式サークル「特殊取引部」の部長。<br><br>活動目標はサークルの廃部。性格が弱く、他のメンバーをうまく止められないため、サークル活動をずるずると続けている。目標達成はまだ難しいようだ。<br><br>&gt;「私も……ちゃんと恋愛小説家になれるのかな？」","561":"狂猟芸術学院所属、非公式サークル「特殊取引部」の業務担当。<br>現在の特殊取引部の創設メンバーで、怪力で取引部の体力仕事を担っている。楽観的で天真爛漫な性格のため、サークル活動を純粋に楽しんでいる。<br><br>&gt;「遊びに来たよ！」","559":"アリウス分校所属、アリウスに残った生徒たちを導く少女。<br><br>誰に対しても優しく接し、穏やかで好印象。後輩たちからも深く信頼されている。しかし後輩のためなら、いつでも容赦なく引き金を引く覚悟を持っている。<br><br>&gt;「アリウスへようこそ。」","308":"レッドウィール連邦学園所属、出版部の部員。<br><br>上品で礼節を重んじるお嬢様。評論家としての実力は疑いようがないが、強い主観性がしばしば問題を引き起こす。「知識解放戦線」とはライバル関係。<br><br>&gt;「ごきげんよう。<br>おすすめの作品があるのですが、読んでみませんか？」","518":"新しい体になったケイ。<br><br>いつもより少し気分が高揚しているが、本人は自覚がないようだ。<br><br>&gt;「な、なに……？<br>用があるなら早く言って！」","550":"狂猟芸術学院所属、芸術に秘められた神秘学を研究する神秘学研究会のメンバー。<br><br>偶然、第4寮の404号室に割り当てられ、仕方なく神秘学研究会の活動に参加している。本人は神秘学はでっち上げだと主張しているが、気づかないうちに自分もその魅力に浸っているらしい。<br><br>&gt;「キヴォトス一のファッションデザイナーになるんだ！」","65":"SRT特殊学園所属、FOX小隊の副小隊長。コードネームは「FOX2」。<br><br>優しく穏やかな性格で、誰とでもすぐに仲良くなれる。そのためSRT学園には、小隊を超えて彼女を信頼する後輩が多い。潜入と変装が得意で、小隊の管理運営も兼任している。<br><br>特技は稲荷寿司作り。よく小隊員の弁当として作っており、その味はSRT学園内でも高く評価されている。<br><br>&gt;「FOX2、補給準備完了。」","67":"SRT特殊学園所属、FOX小隊の狙撃手。コードネームは「FOX4」。<br>一匹狼で知られる狙撃手の世界では珍しく、初対面の相手ともすぐに仲良くなれる、小隊のムードメーカー。戦場では敵の士気をくじく役割も果たす。<br>電子機器の操作が非常に得意で、簡単な機器なら修理もできる。","159":"ゲヘナ学園所属、優しい性格の女子高生。<br><br>理性的で冷たい外見とは裏腹に、社交性が高く、誰とでもすぐに仲良くなれる優しい性格。今はかけがえのない親友キララと一緒に、毎日楽しいことを探し回っている。<br><br>&gt;「ごめんごめん、待たせた？」","620":"オデッセイ海洋学校所属、潜水部の部長。<br><br>部長の名の通り、潜水技術は非常に高い。そのため水中で落とし物の回収やケーブル修理などのトラブルが起きると、オデッセイの生徒たちは必ずココロに助けを求める。しかし慎重さが極めて強く、装備が万全であることを確認するまで決して水に飛び込まない。<br><br>歌が好きだが、紛れもない音痴。彼女が歌い始めると、部員全員が逃げ出す。<br><br>&gt;「水の中のことなら、私に任せて。」","621":"オデッセイ海洋学校所属、潜水部の副部長。<br><br>視力が悪く、普段は度の強い眼鏡をかけている。視力は悪いが、その分だけ聴力と直感が非常に優れている。水中の視界が悪いときは、聴覚で部員を導く。<br><br>趣味はアマチュア無線で陸上と通信すること。その趣味ゆえ、陸上の生徒ともつながりがある。<br><br>&gt;「目がよくないので……<br>人の顔を覚えるのに少し時間がかかるかもしれません。」","641":"レッドウィール連邦学園所属、現在は懲戒処分で旧校舎183号特別班に収監されている生徒。183号特別班では副委員長を務める。<br><br>性格はだらしない。研究で事故を起こして183号特別班に送られた。化学主任を務められる能力はあるが、勉強を極端に嫌い、面倒くさがりのトラブルメーカー。辺鄙な183号では自由に外出できず、非常に鬱屈した日々を送っている。そのため、収監が解ける日が早く来ることを待ち望んでいる。<br><br>&gt;「勉強以外のことなら全部Welcome～！」","644":"レッドウィール連邦学園所属、現在は懲戒処分で183号特別班に収監されている生徒。183号特別班ではクラス委員長を務める。<br><br>将来有望なエリート研究者だが、いい加減な研究で事故を起こし183号特別班に配属された。専攻は機械工学で、主任に就任。他人から認められ褒められることが大好きで、以前授与された勲章を今も大切に身につけている。勲章の由来を他人に聞いてほしいと心から願っているようだ。<br><br>&gt;「本天才の出番ですね！」","642":"レッドウィール連邦学園所属、懲戒処分により旧校舎183号特別班で反省中の生徒。183号特別班では副副委員長を務める。<br><br>入学試験の解答用紙に直接点数を記入したため、183号特別班に配属された。コンピュータ管理を担当し、好奇心のままに行動してさまざまな騒動を起こす。友達と先生を最も大切な存在と考えている。","649":"狂猟芸術学院所属、芸術評議会の副会長。<br><br>評議会長の助手として学院の運営に参加。温和な人柄で多くの生徒に慕われているが、その身には謎も多い。<br><br>&gt;「先生と一緒にいると……<br>秘密がどんどん増えていきますね。」","555":"狂猟芸術学院所属、芸術評議会の会長。<br><br>貪欲なコレクターの一面を持つ。本人曰く悪意はないが、性格が読めないため、周囲には彼女の本心を測るのが非常に難しい。<br><br>&gt;「この瞬間も、感覚の芸術と言えるでしょう。<br>記念品を用意させていただきます。」"};
 function adT(k,v){if(lang!=='jp')return v;var m=AD_L10N[k];return (m&&m[v])||v;}
 function renderAbNew(){
   var grid=$("#abNewGrid"); if(!grid)return;
@@ -3862,10 +3887,11 @@ function openAdSheet(id){
   var dl='<dl class="dl">'+rows.map(function(r){return "<dt>"+r[0]+"</dt><dd>"+r[1]+"</dd>";}).join("")+'</dl>';
   var abp=AD_AB[a.jp];
   var abBtn="";
+  var introText=(lang==="jp")?(AD_INTRO_JP[a.id]||a.intro):a.intro;
   var srcNote=(lang==="jp")
     ? (abp
-      ? '<div class="ad-src">※ 公式設定集 Vol.'+abp[0]+' P.'+abPad(abp[1])+' に収録。下のボタンから原頁を開ける。紹介文は古書館の中国語資料による。</div>'
-      : '<div class="ad-src">※ 四巻の外側の生徒。紹介文は古書館の中国語資料のみで、日本語の公式紹介文は未取得。絆ストーリー本文は同サイトに無く、本ページでは補作しない。</div>')
+      ? '<div class="ad-src">※ 公式設定集 Vol.'+abp[0]+' P.'+abPad(abp[1])+' に収録。下のボタンから原頁を開ける。紹介文は古書館の中国語資料を日本語に訳したもの。</div>'
+      : '<div class="ad-src">※ 四巻の外側の生徒。紹介文は古書館の中国語資料を日本語に訳したもの。公式の日本語紹介文は未収録。</div>')
     : '<div class="ad-src">※ 简介取自「基沃托斯古書館」中文资料；个人剧情（羁绊剧情）原文该站未提供，故不收录、未作补写。</div>';
   if(abp){
     abBtn='<button class="navbtn" type="button" id="adAbOpen" data-abv="'+abp[0]+'" data-abp="'+abp[1]+'">'+(lang==="jp"?"公式設定集 P.":"打开公式集 P.")+abPad(abp[1])+(lang==="jp"?" を開く":" 原页")+'</button>';
@@ -3878,7 +3904,7 @@ function openAdSheet(id){
    +'<div class="sheet-tags"><span class="tag hot">'+adT('club',a.club)+'</span><span class="tag">CV '+a.cv+'</span><span class="tag">'+school+'</span><span class="tag">'+(a.kind==="lobby"?(lang==="jp"?"記憶大廳":"记忆大厅"):(lang==="jp"?"公式キャラカード":"官方角色卡"))+'</span></div>'
    +dl
    +buildAdvVoice(a)
-   +'<div class="intro"><h4>PROFILE'+(lang==="jp"?"・中国語資料":"")+'</h4><p>'+a.intro+'</p>'+srcNote+'</div>'
+   +'<div class="intro"><h4>PROFILE'+(lang==="jp"?"・日本語訳":"")+'</h4><p>'+introText+'</p>'+srcNote+'</div>'
    +'<div class="sheet-foot"><button class="navbtn" id="adPrev">'+T("prev")+'</button><button class="navbtn" id="adNext">'+T("next")+'</button>'+abBtn+'<a class="navbtn" id="adKivo" href="https://kivo.wiki/data/character/'+a.id+'" target="_blank" rel="noopener" title="古書館">古書館 ↗</a></div>';
   $$("#mBody .v2row").forEach(function(el){
     el.addEventListener("click",function(){playAdLine(id,parseInt(el.getAttribute("data-adv"),10),el);});
@@ -3905,6 +3931,7 @@ setLang=function(n,s){
   if(bgmPanel&&!bgmPanel.hidden)renderBgmPanel();
   setBgmUI();
   if(abReader&&!abReader.hidden)abRender();
+  if(typeof abSyncAria==="function")abSyncAria();
 };
 renderLibrary();
 syncSettings();
@@ -3918,9 +3945,58 @@ var ABV={
   3:{n:315,title:"Vol.3",pdf:"蔚蓝档案官方设定集 Vol.3（日文）.pdf",cn:"蔚蓝档案官方设定集 Vol.3（中文）.pdf"},
   4:{n:307,title:"Vol.4",pdf:"蔚蓝档案官方设定集 Vol.4（日文）.pdf",cn:"蔚蓝档案官方设定集 Vol.4（中文）.pdf"}
 };
-var ab={vol:3,page:1};
-var abReader=$("#abReader"),abImg=$("#abImg"),abTitle=$("#abTitle"),abPos=$("#abPos"),abJump=$("#abJump");
+var ab={vol:3,page:1,turn:0};
+var AB_BLANK="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+var abPre=[{k:"",im:null},{k:"",im:null}];
+function abPreload(slot,p,vol){
+  if(p<1)return abPreFree(slot);
+  var key=vol+"-"+lang+"-"+p;
+  if(!slot.im){slot.im=new Image();slot.im.decoding="async";}
+  if(slot.k!==key){slot.k=key;slot.im.src=abSrc(vol,p);}
+}
+function abPreFree(slot){if(slot.im){slot.im.src="";slot.im=null;}slot.k="";}
+function abPreRelease(){abPreFree(abPre[0]);abPreFree(abPre[1]);}
+var abReader=$("#abReader"),abImg=$("#abImg"),abTitle=$("#abTitle"),abPos=$("#abPos"),abJump=$("#abJump"),abProg=$("#abProg");
 var abThumbs=$("#abThumbs"),abPagesGrid=$("#abPagesGrid"),abPdf=$("#abPdf"),abCnPdf=$("#abCnPdf");
+var abTouchX=0,abTouchY=0,abSwipeGuard=0,abLastFocus=null,abTurnTimer=0;
+function abSyncTop(){
+  var t=$("#abReader .ab-top");
+  if(!t||!abPagesGrid||!abReader||abReader.hidden)return;
+  abPagesGrid.style.top=Math.max(57,t.offsetHeight)+"px";
+}
+var abPageIO=null;
+function abPagesRelease(){
+  if(abPageIO){abPageIO.disconnect();abPageIO=null;}
+  if(abPagesGrid)$$("img",abPagesGrid).forEach(function(im){if(im.dataset.src&&im.getAttribute("src"))im.removeAttribute("src");});
+}
+function abPagesObserve(){
+  if(!abPagesGrid||!window.IntersectionObserver)return;
+  if(abPageIO)abPageIO.disconnect();
+  abPageIO=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      var im=en.target;
+      if(en.isIntersecting){
+        if(!im.getAttribute("src")&&im.dataset.src)im.src=im.dataset.src;
+      }else if(im.dataset.src&&im.getAttribute("src")){
+        im.removeAttribute("src");
+      }
+    });
+  },{root:abPagesGrid,rootMargin:"240px 0px"});
+  $$("img",abPagesGrid).forEach(function(im){abPageIO.observe(im);});
+}
+function abPagesHide(){
+  if(!abPagesGrid)return;
+  abPagesGrid.hidden=true;
+  abPagesRelease();
+}
+function abPagesFocus(){
+  if(!abPagesGrid||abPagesGrid.hidden)return;
+  requestAnimationFrame(function(){
+    var b=abPagesGrid.querySelector('[data-abp="'+ab.page+'"]');
+    if(!b)return;
+    abPagesGrid.scrollTop=Math.max(0,b.offsetTop-(abPagesGrid.clientHeight-b.offsetHeight)/2);
+  });
+}
 function abPad(n){return ("00"+n).slice(-3);}
 function abSrc(v,p){
   if(lang==="cn")return "assets/artbooks/vol"+v+"/cn/p"+abPad(p)+".jpg?v="+IMGV;
@@ -3931,23 +4007,45 @@ function abN(v){var c=ABV[v];return (lang==="jp"&&c&&c.nJp)?c.nJp:c.n;}
 function abCfg(){var c=ABV[ab.vol];return c?{n:abN(ab.vol),title:c.title,pdf:c.pdf,cn:c.cn}:c;}
 function abRender(){
   var cfg=abCfg(); if(!cfg)return;
+  ab.page=Math.max(1,Math.min(cfg.n,ab.page));
   abTitle.textContent=cfg.title;
   abPos.textContent=abPad(ab.page)+" / "+cfg.n;
   if(abJump){abJump.max=cfg.n;abJump.value=ab.page;}
+  if(abProg)abProg.style.width=(cfg.n>0?ab.page/cfg.n*100:0).toFixed(2)+"%";
+  if(abPagesGrid&&!abPagesGrid.hidden&&abPagesGrid.getAttribute("data-vol")&&abPagesGrid.getAttribute("data-vol")!==String(ab.vol)+"-"+lang)abPagesHide();
   if(abPdf){if(cfg.pdf){abPdf.setAttribute("href",cfg.pdf);}abPdf.style.display=(cfg.pdf&&lang==="jp")?"":"none";}
   if(abCnPdf){abCnPdf.setAttribute("href",cfg.cn);abCnPdf.style.display=(lang==="cn")?"":"none";}
   $$("#abVolSeg [data-abv]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-abv")===String(ab.vol));});
   if(abImg){
+    abImg.classList.remove("turn-next","turn-prev");
     abImg.classList.add("loading");
-    abImg.onload=function(){abImg.classList.remove("loading");};
+    var done=false;
+    var fin=function(){
+      if(done)return;done=true;
+      abImg.classList.remove("loading");
+      if(ab.turn){
+        var tcls=ab.turn>0?"turn-next":"turn-prev";
+        abImg.classList.remove("turn-next","turn-prev");
+        void abImg.offsetWidth;
+        abImg.classList.add(tcls);
+        if(abTurnTimer)clearTimeout(abTurnTimer);
+        abTurnTimer=setTimeout(function(){abImg.classList.remove(tcls);abTurnTimer=0;},430);
+        ab.turn=0;
+      }
+    };
+    abImg.onload=fin;
     abImg.onerror=function(){
       abImg.classList.remove("loading");
       if(lang==="cn"&&abImg.src.indexOf("/cn/")>=0){
         abImg.src=bust("assets/artbooks/vol"+ab.vol+"/p/p"+abPad(ab.page)+".jpg");
+        if(abImg.complete&&abImg.naturalWidth>0)fin();
+        return;
       }
+      fin();
     };
     abImg.src=abSrc(ab.vol,ab.page);
     abImg.alt=cfg.title+" P."+abPad(ab.page);
+    if(abImg.complete&&abImg.naturalWidth>0)fin();
   }
   var prev=$("#abPrev"),next=$("#abNext");
   if(prev)prev.disabled=ab.page<=1;
@@ -3956,44 +4054,69 @@ function abRender(){
     var start=Math.max(1,ab.page-6),end=Math.min(cfg.n,start+12);start=Math.max(1,end-12);
     var html="";
     for(var p=start;p<=end;p++){
-      html+='<button type="button" data-abp="'+p+'" class="'+(p===ab.page?"on":"")+'" aria-label="P.'+abPad(p)+'"><img src="'+abThumb(ab.vol,p)+'" loading="lazy" alt=""></button>';
+      html+='<button type="button" data-abp="'+p+'" class="'+(p===ab.page?"on":"")+'" aria-label="P.'+abPad(p)+'"><img src="'+abThumb(ab.vol,p)+'" loading="eager" decoding="async" alt=""></button>';
     }
     abThumbs.innerHTML=html;
     var act=abThumbs.querySelector("button.on");
     if(act)requestAnimationFrame(function(){try{act.scrollIntoView({block:"nearest",inline:"center"});}catch(e){}});
   }
-  [1,-1].forEach(function(d){var p=ab.page+d;if(p>=1&&p<=cfg.n){var im=new Image();im.src=abSrc(ab.vol,p);}});
+  if(ab.page>1)abPreload(abPre[0],ab.page-1,ab.vol);else abPreFree(abPre[0]);
+  if(ab.page<cfg.n)abPreload(abPre[1],ab.page+1,ab.vol);else abPreFree(abPre[1]);
+  abSyncTop();
 }
 function abGoTo(p){
-  var n=abCfg().n;
-  ab.page=Math.max(1,Math.min(n,parseInt(p,10)||1));
+  var n=abCfg().n,old=ab.page;
+  var np=Math.max(1,Math.min(n,parseInt(p,10)||1));
+  ab.turn=np>old?1:(np<old?-1:0);
+  ab.page=np;
   abRender();
 }
 function abOpen(v,p){
   ab.vol=parseInt(v,10)||3;
   ab.page=Math.max(1,Math.min(abN(ab.vol),parseInt(p,10)||1));
   if(!abReader)return;
+  abLastFocus=document.activeElement;
   var om=$("#modal"); if(om)om.classList.remove("on");
+  ab.turn=0;
+  abSwipeGuard=0;
+  if(abPagesGrid&&!abPagesGrid.hidden)abPagesHide();
   abReader.hidden=false;
   document.body.style.overflow="hidden";
   if(abPagesGrid)abPagesGrid.hidden=true;
   abRender();
+  setTimeout(function(){
+    if(abReader&&!abReader.hidden){try{abReader.focus({preventScroll:true});}catch(e){try{abReader.focus();}catch(_){}}}
+  },80);
 }
 function abCloseReader(){
   if(!abReader)return;
+  var back=abLastFocus;abLastFocus=null;
+  ab.turn=0;
+  abSwipeGuard=0;
   abReader.hidden=true;
-  if(abPagesGrid)abPagesGrid.hidden=true;
+  if(abImg)abImg.src=AB_BLANK;
+  if(abThumbs)abThumbs.innerHTML="";
+  if(abPagesGrid){abPagesHide();abPagesGrid.innerHTML="";abPagesGrid.removeAttribute("data-vol");}
+  abPreRelease();
   document.body.style.overflow="";
+  if(back&&back.focus){try{back.focus({preventScroll:true});}catch(e){try{back.focus();}catch(_){}}}
 }
 function abRenderPages(){
   if(!abPagesGrid)return;
-  if(abPagesGrid.getAttribute("data-vol")===String(ab.vol)+"-"+lang)return;
+  if(abPagesGrid.getAttribute("data-vol")===String(ab.vol)+"-"+lang){
+    var now=abPagesGrid.querySelector('[data-abp="'+ab.page+'"]');
+    if(now){$$("button",abPagesGrid).forEach(function(b){b.classList.remove("on");});now.classList.add("on");}
+    return;
+  }
   var cfg=abCfg(),html="";
   for(var p=1;p<=cfg.n;p++){
-    html+='<button type="button" data-abp="'+p+'" aria-label="P.'+abPad(p)+'"><img src="'+abThumb(ab.vol,p)+'" loading="lazy" alt=""><span>'+abPad(p)+'</span></button>';
+    var th=abThumb(ab.vol,p);
+    html+='<button type="button" data-abp="'+p+'" aria-label="P.'+abPad(p)+'"><img data-src="'+th+'" decoding="async" alt=""><span>'+abPad(p)+'</span></button>';
   }
   abPagesGrid.innerHTML=html;
   abPagesGrid.setAttribute("data-vol",String(ab.vol)+"-"+lang);
+  var cur=abPagesGrid.querySelector('[data-abp="'+ab.page+'"]');
+  if(cur)cur.classList.add("on");
 }
 function renderAbRail(){
   var rail=$("#abRail"); if(!rail)return;
@@ -4010,12 +4133,39 @@ function renderAbRail(){
     b.addEventListener("click",function(){abOpen(b.getAttribute("data-ab-open"),b.getAttribute("data-ab-page"));});
   });
 }
+function abSyncAria(){
+  if(!abReader)return;
+  var jp=lang==="jp";
+  abReader.setAttribute("aria-label",jp?"公式美術作品集リーダー":"官方设定集阅读器");
+  var pv=$("#abPrev"),nx=$("#abNext"),cl=$("#abClose");
+  if(pv)pv.setAttribute("aria-label",jp?"前のページ":"上一页");
+  if(nx)nx.setAttribute("aria-label",jp?"次のページ":"下一页");
+  if(cl)cl.setAttribute("aria-label",jp?"閉じる":"关闭");
+  if(abJump)abJump.setAttribute("aria-label",jp?"ページ指定":"跳转页码");
+}
 function initArtbooks(){
+  abSyncAria();
   renderAbRail();
   $$(".ab-actions [data-ab-open]").forEach(function(b){
     b.addEventListener("click",function(){abOpen(b.getAttribute("data-ab-open"),b.getAttribute("data-ab-page"));});
   });
-  if(abImg)abImg.addEventListener("click",function(){if(ab.page<abCfg().n)abGoTo(ab.page+1);});
+  if(abImg)abImg.addEventListener("click",function(){if(Date.now()<abSwipeGuard)return;if(ab.page<abCfg().n)abGoTo(ab.page+1);});
+  var abStage=$("#abReader .ab-stage");
+  if(abStage){
+    abStage.addEventListener("touchstart",function(e){
+      if(e.touches.length!==1)return;
+      abTouchX=e.touches[0].clientX;abTouchY=e.touches[0].clientY;
+    },{passive:true});
+    abStage.addEventListener("touchend",function(e){
+      var t=e.changedTouches&&e.changedTouches[0];if(!t)return;
+      var dx=t.clientX-abTouchX,dy=t.clientY-abTouchY;
+      if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.35){
+        abSwipeGuard=Date.now()+450;
+        abGoTo(ab.page+(dx<0?1:-1));
+      }
+    },{passive:true});
+    abStage.addEventListener("touchcancel",function(){abSwipeGuard=Date.now()+200;},{passive:true});
+  }
   if(abImg&&window.LENS)window.LENS.bind(abImg,2.4);
   if($("#abZoomPage"))$("#abZoomPage").addEventListener("click",function(){
     var c=abCfg()||{};
@@ -4024,23 +4174,26 @@ function initArtbooks(){
   if($("#abPrev"))$("#abPrev").addEventListener("click",function(){abGoTo(ab.page-1);});
   if($("#abNext"))$("#abNext").addEventListener("click",function(){abGoTo(ab.page+1);});
   if($("#abClose"))$("#abClose").addEventListener("click",abCloseReader);
+  window.addEventListener("resize",function(){if(abReader&&!abReader.hidden)abSyncTop();});
   if($("#abPagesBtn"))$("#abPagesBtn").addEventListener("click",function(){
     if(!abPagesGrid)return;
-    if(abPagesGrid.hidden){abRenderPages();abPagesGrid.hidden=false;}else{abPagesGrid.hidden=true;}
+    if(abPagesGrid.hidden){abPagesGrid.hidden=false;abRenderPages();abPagesObserve();abPagesFocus();}else{abPagesHide();}
   });
   if(abThumbs)abThumbs.addEventListener("click",function(e){var b=e.target.closest("[data-abp]");if(b)abGoTo(b.getAttribute("data-abp"));});
-  if(abPagesGrid)abPagesGrid.addEventListener("click",function(e){var b=e.target.closest("[data-abp]");if(b){abGoTo(b.getAttribute("data-abp"));abPagesGrid.hidden=true;}});
+  if(abPagesGrid)abPagesGrid.addEventListener("click",function(e){var b=e.target.closest("[data-abp]");if(b){abGoTo(b.getAttribute("data-abp"));abPagesHide();}});
   if(abJump)abJump.addEventListener("change",function(){abGoTo(this.value);});
   if(abJump)abJump.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();abGoTo(this.value);}});
   $$("#abVolSeg [data-abv]").forEach(function(b){
-    b.addEventListener("click",function(){ab.vol=parseInt(b.getAttribute("data-abv"),10);ab.page=1;if(abPagesGrid)abPagesGrid.hidden=true;abRender();});
+    b.addEventListener("click",function(){ab.vol=parseInt(b.getAttribute("data-abv"),10);ab.page=1;abPagesHide();abRender();});
   });
   document.addEventListener("keydown",function(e){
     if(!abReader||abReader.hidden)return;
-    if(e.key==="Escape"){abCloseReader();return;}
+    if(e.key==="Escape"){if(abPagesGrid&&!abPagesGrid.hidden){abPagesHide();return;}abCloseReader();return;}
     if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;
-    if(e.key==="ArrowLeft"){e.preventDefault();abGoTo(ab.page-1);}
-    if(e.key==="ArrowRight"){e.preventDefault();abGoTo(ab.page+1);}
+    if(e.key==="ArrowLeft"||e.key==="PageUp"||e.key==="ArrowUp"){e.preventDefault();abGoTo(ab.page-1);return;}
+    if(e.key==="ArrowRight"||e.key==="PageDown"||e.key==="ArrowDown"){e.preventDefault();abGoTo(ab.page+1);return;}
+    if(e.key==="Home"){e.preventDefault();abGoTo(1);return;}
+    if(e.key==="End"){e.preventDefault();abGoTo(abCfg().n);return;}
   });
 }
 initArtbooks();
@@ -4464,7 +4617,8 @@ body::after{
 .ab-volseg button{color:rgba(226,238,242,.55);border-color:rgba(180,214,224,.18)}
 .ab-volseg button.on{color:#1d2b31;background:#cfe5ec;border-color:#cfe5ec}
 .ab-jump{color:rgba(226,238,242,.55)}
-.ab-jump input{background:rgba(255,255,255,.04);border-color:rgba(180,214,224,.18);color:#eef6f8}
+html[lang="ja"] #abReader .ab-jump input{background:transparent;color:#3c6076}
+html[lang="zh-CN"] #abReader .ab-jump input{background:transparent;color:#3c6076}
 .ab-stage{background:radial-gradient(circle at 50% 42%,rgba(80,102,110,.26),transparent 70%)}
 .ab-nav{color:rgba(238,246,248,.62);border-color:rgba(180,214,224,.18);background:rgba(24,35,40,.62)}
 .ab-nav:hover{color:#fff;border-color:rgba(180,214,224,.42);background:rgba(255,255,255,.06)}
@@ -5324,6 +5478,63 @@ html[data-theme=dark] .dw-btn{color:#ff9db3;border-color:rgba(217,83,111,.55)}
 html[data-theme=dark] .dw-btn:hover{background:rgba(217,83,111,.16);border-color:rgba(255,120,150,.8)}
 html[data-theme=dark] .dw-foot{color:#6f8c9b;border-top-color:rgba(150,205,235,.16)}
 html[data-theme=dark] #dwClose{color:#9fc0d2}
+
+/* ===== 收尾细节：阅读进度 / 翻页 / 图墙 / 导航 / 灯箱 ===== */
+.nav{transition:box-shadow .35s ease}
+.nav.scrolled{box-shadow:0 14px 38px -30px rgba(6,22,30,.55)}
+html[data-theme=dark] .nav.scrolled{box-shadow:0 14px 38px -24px rgba(0,0,0,.85)}
+.ab-top{position:relative}
+.ab-progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:rgba(111,216,255,.10);z-index:7;overflow:hidden}
+.ab-progress s{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));box-shadow:0 0 10px rgba(111,216,255,.35);transition:width .32s cubic-bezier(.2,.7,.2,1)}
+.ab-pages button{transition:transform .2s,border-color .2s,box-shadow .2s}
+.ab-pages button:hover{transform:translateY(-2px);box-shadow:0 12px 26px -18px rgba(0,0,0,.65);border-color:var(--cyan)}
+#abImg.turn-next{animation:abTurnNext .34s cubic-bezier(.2,.7,.2,1) both}
+#abImg.turn-prev{animation:abTurnPrev .34s cubic-bezier(.2,.7,.2,1) both}
+@keyframes abTurnNext{from{opacity:.28;transform:translate3d(14px,0,0) scale(.996)}to{opacity:1;transform:none}}
+@keyframes abTurnPrev{from{opacity:.28;transform:translate3d(-14px,0,0) scale(.996)}to{opacity:1;transform:none}}
+html:not(.no-motion) .ab-reader{animation:abReaderIn .3s cubic-bezier(.2,.7,.2,1) both}
+html:not(.no-motion) .ab-pages{animation:abPagesIn .28s cubic-bezier(.2,.7,.2,1) both}
+@keyframes abReaderIn{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+@keyframes abPagesIn{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+html.no-motion .ab-reader,html.no-motion .ab-pages{animation:none!important}
+@media(prefers-reduced-motion:reduce){.ab-reader,.ab-pages{animation:none!important}}
+#lImg{opacity:0;transition:opacity .24s ease,transform .12s ease}
+#lImg.ready{opacity:1}
+html.no-motion .ab-progress s,html.no-motion #abImg.turn-next,html.no-motion #abImg.turn-prev,html.no-motion #lImg{transition:none!important;animation:none!important}
+
+/* 筛选与图墙的轻量反馈 */
+.chipbtn.on,.tab.on,.gal-schools button.on,.gal-filter button.on,.bgm-cat.on{animation:chipPop .26s cubic-bezier(.2,.7,.2,1)}
+@keyframes chipPop{0%{transform:scale(.94)}62%{transform:scale(1.03)}100%{transform:scale(1)}}
+.ab-pages img{opacity:0;transition:opacity .22s ease}
+.ab-pages img[src]{opacity:1}
+html.no-motion .chipbtn.on,html.no-motion .tab.on,html.no-motion .gal-schools button.on,html.no-motion .gal-filter button.on,html.no-motion .bgm-cat.on{animation:none!important}
+
+/* 图墙单元按页幅比例定高，避免 button 默认行高压缩 */
+.ab-pages button{display:block;height:auto;padding-top:70.72%;aspect-ratio:auto}
+.ab-pages img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+/* 小屏首页排版 */
+@media(max-width:380px){
+ .hero-in{width:calc(100% - 32px);padding-top:92px}
+ .hero .eyebrow span{font-size:9px;letter-spacing:.16em;white-space:normal;line-height:1.7}
+ .hero h1{font-size:38px;letter-spacing:.06em}
+ .hero h1 small{font-size:11px;letter-spacing:.3em}
+ .hero-sub{font-size:14px;line-height:1.9;margin-top:20px}
+}
+/* 小屏阅读器工具条：换行而非横向裁切，关闭与 PDF 始终可点 */
+@media(max-width:480px){
+ .ab-tools{flex-wrap:wrap;overflow-x:visible;overflow-y:visible;gap:4px 4px}
+ .ab-top{padding-bottom:7px}
+ #abClose{margin-left:auto}
+ .ab-stage{padding:8px 12px}
+ .ab-nav{width:26px;height:46px;font-size:17px;background:rgba(255,255,255,.78)}
+ .ab-nav.prev{left:2px}.ab-nav.next{right:2px}
+}
+/* 小屏导航：让日文站名完整显示，BGM 只留状态点 */
+@media(max-width:480px){
+ html[lang="ja"] #bgmBtn .lbl{display:none}
+ .bgm-btn{padding:6px 8px}
+ .brand-txt span{max-width:none}
+}
 </style>
 </body>
 </html>

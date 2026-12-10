@@ -18,7 +18,7 @@
 - **10 所学园**：校徽、校训、概况与所属学生
 - **297 件画作**：主视觉、剧情 CG、角色档案、设定草图、校徽与标志，按类别 / 学园 / 关键词检索，支持灯箱与放大镜
 - **4 卷设定集，共 1,237 页**：Vol.1–4 逐页阅读，中日双语同页对照，支持翻页、跳页、缩放与全屏
-- **100 首 OST**：曲名、作曲、时长、出处与解说，320k 本地音源，断网也能听
+- **100 首 OST**：曲名、作曲、时长、出处与解说，AAC 本地音源，断网也能听（实际码率随来源而异）
 - **24 段大厅台词 · 19 位角色语音**：中日双语音轨，随语言切换
 - **补遗与关于**：四格漫画、海报、设计稿与版本说明
 
@@ -42,17 +42,7 @@
 
 ```text
 基沃托斯档案.html          # 主站，全部样式与数据内联
-基沃托斯档案_档案室.html    # 深色档案室风格变体
-基沃托斯档案_青春手帐.html  # 浅色手帐风格变体
-基沃托斯档案_社团招新.html  # 社团招新风格变体
-基沃托斯档案_风格选择.html  # 风格选择入口
-assets/                    # 素材（默认不入库）
-  artbooks/vol1-4/         # 设定集页图与缩略图
-  portrait/                # 学生立绘
-  art/ cg/ char/ design/   # 画廊分类图
-  lobby/ voice/ voice2/    # 大厅与语音
-  bgm/                     # OST 与封面
-  fonts2/                  # 开源字体（随仓库提供）
+assets/fonts2/             # 开源字体（随仓库提供；fonts.css 以 data URI 内联字体）
 ```
 
 素材的具体文件名以 HTML 内的引用路径为准。
@@ -62,11 +52,10 @@ assets/                    # 素材（默认不入库）
 本仓库**只包含代码与开源字体**，不包含任何官方设定集 PDF、扫描页、立绘、CG、BGM 或语音。
 
 - `assets/`、根目录 `*.pdf`、`中文/`、`日文/`、`【日文】*/` 已在 `.gitignore` 中排除
-- 单份设定集 PDF 最大 280MB，也超过 GitHub 单文件 100MB 的限制
+- 单份设定集 PDF 最大约 294 MB，也超过 GitHub 单文件 100 MB 的限制
 - 请使用自己合法持有的素材；本项目不提供、不附带、不分发官方素材
 - 字体为 Noto Sans SC / Noto Serif SC / Rajdhani，均为 SIL Open Font License，授权全文见 `assets/fonts2/OFL.txt`
 - 字体以 data URI 形式内联在 `assets/fonts2/fonts.css`，克隆后即可离线使用；本地原目录仍保留独立 `.woff2` 文件
-- `基沃托斯档案_风格选择.html` 中原本内嵌的 4 张 UI 预览截图含官方角色美术，已从仓库副本中移除并替换为文字占位；本地原文件不受影响
 
 ## 开发
 
@@ -76,7 +65,7 @@ assets/                    # 素材（默认不入库）
 
 - `git status` 里不应出现 `assets/`、`*.pdf`、`中文/`、`日文/`、`【日文】*/`、`_work/`、`记忆库.md`
 - 如果曾经误提交过素材，删文件不等于删历史；先用 `git filter-repo` 清理历史，再推送
-- 仓库根目录最终只保留：HTML 入口、风格变体、`README.md`、`.gitignore`、`LICENSE`、`SECURITY.md`、`NOTICE.txt`、`assets/fonts2/`
+- 仓库根目录最终只保留：`基沃托斯档案.html`、`README.md`、`.gitignore`、`LICENSE`、`SECURITY.md`、`NOTICE.txt`、`assets/fonts2/`
 
 ## License
 

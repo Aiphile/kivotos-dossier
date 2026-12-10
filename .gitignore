@@ -54,6 +54,10 @@ assets/fonts2/*
 *.pfx
 *.cer
 *.crt
+secrets*
+keys.json
+credentials.json
+token*.txt
 
 # ---- 压缩包 ----
 *.zip
