@@ -5569,6 +5569,92 @@ html.no-motion .chipbtn.on,html.no-motion .tab.on,html.no-motion .gal-schools bu
  .brand-txt span{max-width:none}
 }
 </style>
+<script>
+/* First-open-only asset import notice. Self-contained, no network, no source hints. */
+(function(){
+  var KEY='ba_asset_notice_seen_v1';
+  var seen=false;
+  try{seen=localStorage.getItem(KEY)==='1';}catch(e){}
+  if(seen)return;
+  function css(){
+    var s=document.createElement('style');
+    s.setAttribute('data-asset-notice','1');
+    s.textContent=
+      '.ban-mask{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;'+
+      'padding:20px;background:rgba(0,0,0,.55);font-family:var(--sans,system-ui,sans-serif);box-sizing:border-box}'+
+      '.ban-box{width:100%;max-width:600px;max-height:88vh;overflow:auto;background:var(--paper);color:var(--txt);'+
+      'border:1px solid var(--line);border-radius:var(--rx,12px);padding:22px 26px;box-sizing:border-box;'+
+      'box-shadow:0 10px 40px rgba(0,0,0,.25)}'+
+      '.ban-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}'+
+      '.ban-ic{width:28px;height:28px;flex:0 0 28px;border-radius:8px;display:flex;align-items:center;'+
+      'justify-content:center;background:var(--gold);color:var(--ink);font-weight:500;font-size:15px}'+
+      '.ban-t{font-size:15px;font-weight:500;margin:0}'+
+      '.ban-p{font-size:13px;line-height:1.6;color:var(--mut);margin:8px 0 0}'+
+      '.ban-sec{font-size:13px;font-weight:500;margin:16px 0 8px}'+
+      '.ban-ol{margin:0;padding-left:20px;font-size:13px;line-height:1.9}'+
+      '.ban-note{margin-top:14px;padding:10px 12px;border-left:3px solid var(--gold);'+
+      'border-radius:6px;background:rgba(243,211,139,.14);font-size:12px;line-height:1.6;color:var(--txt)}'+
+      '.ban-paths{margin-top:2px;font-family:var(--mono,ui-monospace,monospace);font-size:12px;'+
+      'line-height:1.75;color:var(--mut);white-space:pre-wrap;word-break:break-all}'+
+      '.ban-foot{display:flex;justify-content:flex-end;margin-top:18px;padding-top:14px;'+
+      'border-top:1px solid var(--line)}'+
+      '.ban-btn{cursor:pointer;font-family:inherit;font-size:13px;padding:8px 18px;'+
+      'border-radius:8px;border:1px solid var(--line);background:var(--gold);color:var(--ink)}';
+    document.head.appendChild(s);
+  }
+  function build(){
+    var mask=document.createElement('div');
+    mask.className='ban-mask';
+    mask.setAttribute('role','dialog');
+    mask.setAttribute('aria-modal','false');
+    mask.setAttribute('aria-label','素材导入提示');
+    var box=document.createElement('div');
+    box.className='ban-box';
+    box.innerHTML=
+      '<div class="ban-h"><div class="ban-ic">i</div><h2 class="ban-t">欢迎使用基沃托斯档案</h2></div>'+
+      '<p class="ban-p">本仓库只含程序与开源字体，未打包任何第三方素材。你也可以把自己合法持有的素材放进来，获得完整的浏览体验。</p>'+
+      '<div class="ban-sec">如何启用完整素材</div>'+
+      '<ol class="ban-ol">'+
+        '<li>在本项目根目录新建 assets 文件夹（已有则跳过）。</li>'+
+        '<li>按下方目录把图片 / 音频放进去，文件名与页面引用保持一致。</li>'+
+        '<li>刷新页面即可自动加载；缺失的素材会显示为占位图，不影响使用。</li>'+
+      '</ol>'+
+      '<div class="ban-note">来源与获取方式请自行判断，本页面不提供任何下载地址或链接。请仅使用你有权使用的素材。</div>'+
+      '<div class="ban-sec">目录与命名对照</div>'+
+      '<div class="ban-paths">'+
+'assets/hero.jpg · hero_sky.jpg （首页主视觉）\n'+
+'assets/portrait/ · p01.jpg … （角色立绘）\n'+
+'assets/char/ · c01.jpg … （角色卡）\n'+
+'assets/cg/ · g01.jpg … （剧情 CG）\n'+
+'assets/art/ · a01.jpg … ／ design/ · d01.jpg …\n'+
+'assets/adfull/ · 1.jpg … ／ thumb/\n'+
+'assets/lobby/ · l01.jpg … ／ thumb/\n'+
+'assets/crops/ · a01.jpg … ／ jp/\n'+
+'assets/add/ · 1.png … ／ manga/\n'+
+'assets/logo/ · p01.jpg … ／ emblems/ · abydos.png …\n'+
+'assets/artbooks/vol1…vol4/ · p001.jpg …\n'+
+'assets/bgm/ · m01.m4a … ／ cover/\n'+
+'assets/voice/ · v01-cn.mp3 … ／ voice2/ · a1-1-cn.ogg …'+
+      '</div>'+
+      '<div class="ban-foot"><button type="button" class="ban-btn">我知道了</button></div>';
+    mask.appendChild(box);
+    function close(){
+      try{localStorage.setItem(KEY,'1');}catch(e){}
+      if(mask.parentNode)mask.parentNode.removeChild(mask);
+    }
+    box.querySelector('.ban-btn').addEventListener('click',close);
+    mask.addEventListener('click',function(e){if(e.target===mask)close();});
+    document.addEventListener('keydown',function k(e){if(e.key==='Escape'){document.removeEventListener('keydown',k);close();}});
+    return mask;
+  }
+  function show(){
+    css();
+    document.body.appendChild(build());
+  }
+  if(document.body)show();
+  else document.addEventListener('DOMContentLoaded',show);
+})();
+</script>
 </body>
 </html>
 
